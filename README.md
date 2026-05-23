@@ -120,3 +120,5 @@ O problema é que o ng que está sendo chamado é o CLI global (v16) e não o do
 A solução é chamar o ng direto do projeto, sem usar o global:
 
 npx ng serve
+
+[![My Skills](https://skillicons.dev/icons?i=angular)](https://skillicons.dev)
