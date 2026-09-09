@@ -1,7 +1,6 @@
 // src/app/services/ia.service.ts
 //
-// Novo serviço Angular para comunicação com os endpoints de IA do back-end.
-// Adicione este arquivo em: src/app/services/ia.service.ts
+// Serviço Angular para comunicação com os endpoints de IA do back-end.
 
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -11,10 +10,13 @@ import { environment } from '../../environments/environment';
 export interface SugerirPrazoResponse {
   diasSugeridos: number;
   prazoSugerido: string; // formato ISO: "2026-05-17"
+  complexidade: string;  // "Simples" | "Média" | "Complexa" | "Muito complexa"
+  justificativa: string; // explicação curta gerada pela IA
 }
 
 export interface GerarDescricaoResponse {
   descricao: string;
+  gerado: boolean; // false quando a IA falhou/não gerou algo além do título
 }
 
 @Injectable({ providedIn: 'root' })
@@ -25,22 +27,26 @@ export class IaService {
 
   /**
    * Feature 2 — Sugestão de prazo
-   * Envia título e descrição, recebe prazo sugerido em dias e data ISO.
+   * Envia título, descrição e departamento; recebe dias sugeridos, data ISO,
+   * complexidade estimada e a justificativa da IA para a estimativa.
    */
-  sugerirPrazo(titulo: string, descricao: string): Observable<SugerirPrazoResponse> {
+  sugerirPrazo(titulo: string, descricao: string, departamento: string): Observable<SugerirPrazoResponse> {
     return this.http.post<SugerirPrazoResponse>(`${this.BASE}/sugerir-prazo`, {
       titulo,
-      descricao
+      descricao,
+      departamento
     });
   }
 
   /**
    * Feature 3 — Geração de descrição
-   * Envia o título da tarefa, recebe descrição gerada pela IA.
+   * Envia o título e o departamento da tarefa; recebe a descrição gerada
+   * pela IA e a flag "gerado" indicando se a geração foi bem-sucedida.
    */
-  gerarDescricao(titulo: string): Observable<GerarDescricaoResponse> {
+  gerarDescricao(titulo: string, departamento: string): Observable<GerarDescricaoResponse> {
     return this.http.post<GerarDescricaoResponse>(`${this.BASE}/gerar-descricao`, {
-      titulo
+      titulo,
+      departamento
     });
   }
 }

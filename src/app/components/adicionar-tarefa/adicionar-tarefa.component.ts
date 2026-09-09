@@ -112,14 +112,25 @@ export class AdicionarTarefaComponent implements OnInit {
       return;
     }
 
+    const departamento = this.obterNomeDepartamentoSelecionado();
+
     this.iaLoadingDescricao = true;
     this.iaMensagem = '';
 
-    this.iaService.gerarDescricao(titulo).subscribe({
+    this.iaService.gerarDescricao(titulo, departamento).subscribe({
       next: (res) => {
+        this.iaLoadingDescricao = false;
+
+        if (!res.gerado) {
+          // A IA não conseguiu gerar algo além do título (chave ausente,
+          // erro na API ou resposta praticamente igual ao título) — isso é
+          // um aviso real, não um sucesso.
+          this.iaMensagem = '⚠️ IA indisponível no momento. Escreva a descrição manualmente ou tente novamente.';
+          return;
+        }
+
         this.form.patchValue({ descricao: res.descricao });
         this.iaMensagem = '✅ Descrição gerada pela IA com sucesso!';
-        this.iaLoadingDescricao = false;
       },
       error: () => {
         this.iaMensagem = '❌ Erro ao gerar descrição. Tente novamente.';
@@ -131,7 +142,7 @@ export class AdicionarTarefaComponent implements OnInit {
   // ── Feature 2: Sugerir prazo ─────────────────────────────────────────────
 
   sugerirPrazoComIA(): void {
-    const titulo   = this.form.get('titulo')?.value?.trim();
+    const titulo    = this.form.get('titulo')?.value?.trim();
     const descricao = this.form.get('descricao')?.value?.trim();
 
     if (!titulo) {
@@ -139,13 +150,17 @@ export class AdicionarTarefaComponent implements OnInit {
       return;
     }
 
+    const departamento = this.obterNomeDepartamentoSelecionado();
+
     this.iaLoadingPrazo = true;
     this.iaMensagem = '';
 
-    this.iaService.sugerirPrazo(titulo, descricao || titulo).subscribe({
+    this.iaService.sugerirPrazo(titulo, descricao || titulo, departamento).subscribe({
       next: (res) => {
         this.form.patchValue({ prazo: res.prazoSugerido });
-        this.iaMensagem = `✅ Prazo sugerido pela IA: ${res.diasSugeridos} dias (${this.formatarData(res.prazoSugerido)})`;
+        this.iaMensagem =
+          `✅ Prazo sugerido pela IA: ${res.diasSugeridos} dias (${this.formatarData(res.prazoSugerido)}) ` +
+          `— Complexidade: ${res.complexidade}. ${res.justificativa}`;
         this.iaLoadingPrazo = false;
       },
       error: () => {
@@ -153,6 +168,20 @@ export class AdicionarTarefaComponent implements OnInit {
         this.iaLoadingPrazo = false;
       }
     });
+  }
+
+  /**
+   * Resolve o nome do departamento atualmente selecionado no formulário,
+   * usado para dar contexto às Features 2 e 3 da IA. Retorna string vazia
+   * se nenhum departamento estiver selecionado ainda.
+   */
+  private obterNomeDepartamentoSelecionado(): string {
+    const deptId = this.form.get('departamentoId')?.value;
+    if (!deptId) {
+      return '';
+    }
+    const departamento = this.departamentos.find(d => d.id === +deptId);
+    return departamento?.titulo || '';
   }
 
   private formatarData(iso: string): string {
