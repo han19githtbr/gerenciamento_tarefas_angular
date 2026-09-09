@@ -30,6 +30,8 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
   notificacoesConclusao: any[] = [];
   mensagensOcultas: Set<number> = new Set();
   respostas: { [id: number]: string } = {};
+  respondendoMensagem: { [id: number]: boolean } = {};
+  excluindoMensagem: { [id: number]: boolean } = {};
   isLoading = true;
   isRefreshing = false;
   mensagensRecolhidas = false;
@@ -59,13 +61,15 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     this.carregarVencidas();
     this.verificarNotificacoesAdmin();
     this.verificarNotificacoesConclusao();
-    // Atualiza stats E mensagens a cada 30 segundos
+    // Atualiza stats E mensagens a cada 30 segundos.
+    // silent=true: são atualizações em segundo plano e não devem acionar
+    // o overlay de carregamento em tela cheia.
     this.pollingInterval = setInterval(() => {
-      this.carregarStatsGerais();
-      this.carregarMensagensPendentes();
-      this.verificarNotificacoesAdmin();
-      this.verificarNotificacoesConclusao();
-      this.carregarVencidas();
+      this.carregarStatsGerais(true);
+      this.carregarMensagensPendentes(true);
+      this.verificarNotificacoesAdmin(true);
+      this.verificarNotificacoesConclusao(true);
+      this.carregarVencidas(true);
     }, 30000);
   }
 
@@ -75,8 +79,8 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     }
   }
 
-  carregarStatsGerais(): void {
-    this.adminService.getDashboard().subscribe({
+  carregarStatsGerais(silent = false): void {
+    this.adminService.getDashboard(silent).subscribe({
       next: (data: any) => {
         this.statsGerais = data;
         this.isLoading = false;
@@ -102,8 +106,8 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
   }
 
 
-  carregarVencidas(): void {
-    this.adminService.getTarefasVencidas().subscribe({
+  carregarVencidas(silent = false): void {
+    this.adminService.getTarefasVencidas(silent).subscribe({
       next: (tarefas) => this.tarefasVencidas = tarefas,
       error: () => {}
     });
@@ -142,8 +146,8 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     this.mensagensRecolhidas = !this.mensagensRecolhidas;
   }
 
-  carregarMensagensPendentes(): void {
-    this.adminService.getMensagensPendentes().subscribe({
+  carregarMensagensPendentes(silent = false): void {
+    this.adminService.getMensagensPendentes(silent).subscribe({
       next: (data: any[]) => {
         this.mensagensPendentes = data || [];
       },
@@ -151,8 +155,8 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     });
   }
 
-  verificarNotificacoesAdmin(): void {
-    this.adminService.getMinhasNotificacoes().subscribe({
+  verificarNotificacoesAdmin(silent = false): void {
+    this.adminService.getMinhasNotificacoes(silent).subscribe({
       next: (notifs: any[]) => {
         this.notificacoesAdmin = notifs || [];
       },
@@ -190,12 +194,17 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
 
   excluirMensagemAdmin(mensagemId: number): void {
     if (!confirm('Remover esta mensagem do painel?')) return;
+    this.excluindoMensagem[mensagemId] = true;
     this.adminService.excluirMensagem(mensagemId).subscribe({
       next: () => {
+        this.excluindoMensagem[mensagemId] = false;
         this.mensagensPendentes = this.mensagensPendentes.filter(m => m.id !== mensagemId);
         this.mensagensOcultas.delete(mensagemId);
       },
-      error: () => alert('Erro ao excluir mensagem')
+      error: () => {
+        this.excluindoMensagem[mensagemId] = false;
+        alert('Erro ao excluir mensagem');
+      }
     });
   }
 
@@ -203,12 +212,19 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     const resposta = this.respostas[mensagemId];
     if (!resposta?.trim()) return;
 
+    this.respondendoMensagem[mensagemId] = true;
     this.adminService.responderMensagem(mensagemId, resposta).subscribe({
       next: () => {
+        this.respondendoMensagem[mensagemId] = false;
         this.respostas[mensagemId] = '';
-        this.carregarMensagensPendentes();
+        // Atualização silenciosa: a resposta já tem seu próprio feedback
+        // (botão), não precisa acionar o overlay de tela cheia.
+        this.carregarMensagensPendentes(true);
       },
-      error: () => alert('Erro ao responder mensagem')
+      error: () => {
+        this.respondendoMensagem[mensagemId] = false;
+        alert('Erro ao responder mensagem');
+      }
     });
   }
 
@@ -310,8 +326,8 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
   }
 
 
-  verificarNotificacoesConclusao(): void {
-    this.adminService.getNotificacoesConclusao().subscribe({
+  verificarNotificacoesConclusao(silent = false): void {
+    this.adminService.getNotificacoesConclusao(silent).subscribe({
       next: (notifs: any[]) => { this.notificacoesConclusao = notifs || []; },
       error: () => {}
     });

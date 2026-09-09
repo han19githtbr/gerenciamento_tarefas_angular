@@ -368,8 +368,9 @@
                 </button>
                 <button class="btn-msg-action btn-excluir-msg"
                         (click)="excluirMensagemAdmin(msg.id)"
+                        [disabled]="excluindoMensagem[msg.id]"
                         title="Excluir mensagem">
-                  🗑
+                  {{ excluindoMensagem[msg.id] ? '⏳' : '🗑' }}
                 </button>
               </div>
             </div>
@@ -378,11 +379,12 @@
               <div class="msg-reply-form">
                 <textarea [(ngModel)]="respostas[msg.id]"
                           placeholder="Digite sua resposta..."
+                          [disabled]="respondendoMensagem[msg.id]"
                           rows="2"></textarea>
                 <button class="btn-reply"
-                        [disabled]="!respostas[msg.id]?.trim()"
+                        [disabled]="!respostas[msg.id]?.trim() || respondendoMensagem[msg.id]"
                         (click)="responderMensagem(msg.id)">
-                  Responder
+                  {{ respondendoMensagem[msg.id] ? 'Enviando...' : 'Responder' }}
                 </button>
               </div>
             </div>
@@ -477,3 +479,4 @@
 </div>
 
 <app-dashboard></app-dashboard>
+

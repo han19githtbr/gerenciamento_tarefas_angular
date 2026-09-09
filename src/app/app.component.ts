@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
+import { Router, NavigationStart } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { LoadingService } from './services/loading.service';
 
 @Component({
@@ -11,6 +13,21 @@ import { LoadingService } from './services/loading.service';
     <router-outlet></router-outlet>
   `
 })
-export class AppComponent {
-  constructor(public loading: LoadingService) {}
+export class AppComponent implements OnDestroy {
+  private routerSub: Subscription;
+
+  constructor(public loading: LoadingService, router: Router) {
+    // Garante que o overlay nunca fique "preso" cobrindo a página ao trocar
+    // de rota, independentemente de alguma requisição pendente ter ou não
+    // liberado o contador corretamente.
+    this.routerSub = router.events.subscribe(event => {
+      if (event instanceof NavigationStart) {
+        this.loading.reset();
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.routerSub.unsubscribe();
+  }
 }

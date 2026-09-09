@@ -1,8 +1,14 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
+import { SKIP_LOADING } from '../interceptors/loading-context';
+
+/** Contexto usado para marcar uma requisição como "silenciosa": não aciona o overlay de tela cheia. */
+function silentContext(silent: boolean): { context: HttpContext } {
+  return { context: new HttpContext().set(SKIP_LOADING, silent) };
+}
 
 @Injectable({ providedIn: 'root' })
 export class AdminService {
@@ -14,18 +20,18 @@ export class AdminService {
   constructor(private http: HttpClient, private auth: AuthService) {}
 
 
-  getDashboard(): Observable<any> {
-    return this.http.get<any>(this.API + '/dashboard', { });
+  getDashboard(silent = false): Observable<any> {
+    return this.http.get<any>(this.API + '/dashboard', silentContext(silent));
   }
 
-  getMensagensPendentes(): Observable<any[]> {
-    return this.http.get<any[]>(this.API + '/mensagens/pendentes', { });
+  getMensagensPendentes(silent = false): Observable<any[]> {
+    return this.http.get<any[]>(this.API + '/mensagens/pendentes', silentContext(silent));
   }
 
-  getMinhasNotificacoes(): Observable<any[]> {
+  getMinhasNotificacoes(silent = false): Observable<any[]> {
     return this.http.get<any[]>(
       environment.apiUrl + '/notificacoes/pendentes',
-      { }
+      silentContext(silent)
     );
   }
 
@@ -41,7 +47,7 @@ export class AdminService {
     return this.http.put(
       this.API + '/mensagem/' + mensagemId + '/responder',
       { resposta },
-      { }
+      silentContext(true)
     );
   }
 
@@ -55,7 +61,7 @@ export class AdminService {
   excluirMensagem(mensagemId: number): Observable<any> {
     return this.http.delete(
       this.API + '/mensagem/' + mensagemId,
-      { }
+      silentContext(true)
     );
   }
 
@@ -76,8 +82,8 @@ export class AdminService {
     // Se quiser a lista completa, crie endpoint GET /tarefas/vencidas no backend
   }*/
 
-  getTarefasVencidas(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.API}/tarefas/vencidas`);
+  getTarefasVencidas(silent = false): Observable<any[]> {
+    return this.http.get<any[]>(`${this.API}/tarefas/vencidas`, silentContext(silent));
   }
 
   editarTarefa(tarefaId: number, dados: { titulo: string; descricao?: string; prazo?: string }): Observable<any> {
@@ -92,8 +98,8 @@ export class AdminService {
     return this.http.put(`${this.API}/tarefa/${tarefaId}/encerrar`, {});
   }
 
-  getNotificacoesConclusao(): Observable<any[]> {
-    return this.http.get<any[]>(environment.apiUrl + '/notificacoes/conclusao-pendentes');
+  getNotificacoesConclusao(silent = false): Observable<any[]> {
+    return this.http.get<any[]>(environment.apiUrl + '/notificacoes/conclusao-pendentes', silentContext(silent));
   }
 
   aprovarConclusao(notifId: number, tarefaId: number): Observable<any> {

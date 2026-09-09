@@ -747,6 +747,7 @@
   transition: all 0.2s;
 
   &:hover { background: rgba(255,255,255,0.1); transform: scale(1.1); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 }
 
 .btn-excluir-msg:hover {
@@ -1157,12 +1158,123 @@
   .section-title, h2, h3 { color: var(--text-primary) !important; }
 
   .data-table {
-    th { background: var(--bg-elevated) !important; color: var(--text-muted) !important; }
-    td { color: var(--text-primary) !important; border-color: var(--border) !important; }
-    tr:hover { background: var(--bg-hover) !important; }
+    background: var(--bg-surface) !important;
+    border-color: var(--border) !important;
+
+    th {
+      background: var(--bg-elevated) !important;
+      color: var(--text-muted) !important;
+      border-bottom-color: var(--border) !important;
+    }
+    td {
+      color: var(--text-primary) !important;
+      border-bottom-color: var(--border) !important;
+
+      strong { color: var(--text-primary) !important; }
+      small  { color: var(--text-muted) !important; }
+      &.id-cell { color: var(--text-muted) !important; }
+    }
+    tr:hover td { background: var(--bg-hover) !important; }
   }
 
   .badge { color: var(--text-primary) !important; }
+  .badge-pendente  { color: var(--danger) !important; }
+  .badge-alocada   { color: var(--amber) !important; }
+  .badge-andamento { color: var(--blue) !important; }
+  .badge-concluida { color: var(--success) !important; }
+
+  /* Stats */
+  .stat-value { color: var(--text-primary) !important; }
+  .stat-label { color: var(--text-secondary) !important; }
+  .progress-section, .data-table, .message-card, .person-card, .dept-card {
+    background: var(--bg-surface) !important;
+    border-color: var(--border) !important;
+  }
+  .progress-header h2 { color: var(--text-primary) !important; }
+  .progress-label { color: var(--text-secondary) !important; }
+  .progress-bar-wrap { background: var(--bg-hover) !important; }
+
+  /* Alert banner (amber) */
+  .alert-banner { color: var(--amber) !important; background: rgba(217,119,6,0.08) !important; border-color: rgba(217,119,6,0.25) !important; }
+
+  /* Tab header / collapse */
+  .tab-header h2, .tab-header--collapsible h2 { color: var(--text-primary) !important; }
+  .tab-icon { color: var(--text-secondary) !important; }
+  .btn-collapse { background: var(--bg-hover) !important; color: var(--text-secondary) !important; }
+  .count-badge { background: var(--bg-hover) !important; color: var(--text-secondary) !important; }
+
+  /* People / department cards */
+  .person-info strong, .dept-info strong { color: var(--text-primary) !important; }
+  .person-email, .no-person { color: var(--text-muted) !important; }
+  .date-chip.prazo-urgente { color: var(--amber) !important; }
+
+  /* Messages */
+  .msg-from strong { color: var(--text-primary) !important; }
+  .msg-tarefa, .msg-date { color: var(--text-secondary) !important; }
+  .msg-text {
+    color: var(--text-primary) !important;
+    background: var(--bg-hover) !important;
+  }
+  .msg-header { border-bottom-color: var(--border) !important; }
+  .msg-oculta-hint {
+    color: var(--text-muted) !important;
+    span { color: var(--text-secondary) !important; &:hover { color: var(--text-primary) !important; } }
+  }
+  .msg-reply-form textarea {
+    background: var(--bg-hover) !important;
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+    &::placeholder { color: var(--text-muted) !important; }
+  }
+  .btn-msg-action { background: var(--bg-hover) !important; border-color: var(--border) !important; }
+
+  /* Empty states */
+  .empty-state, .empty-row { color: var(--text-muted) !important; }
+
+  /* Notification toasts */
+  .notif-text { color: var(--text-primary) !important; }
+  .notif-dismiss { color: var(--text-secondary) !important; background: var(--bg-hover) !important; border-color: var(--border) !important; }
+
+  /* Conclusão notifications */
+  .conclusao-notif-text { color: var(--text-primary) !important; }
+  .conclusao-notif-date { color: var(--text-muted) !important; }
+
+  /* Tarefas vencidas panel */
+  .vencidas-panel__header i { color: var(--text-secondary) !important; }
+  .vencida-card {
+    background: var(--bg-surface) !important;
+    &__info h4 { color: var(--text-primary) !important; }
+  }
+  .pessoa-tag { background: var(--bg-hover) !important; color: var(--text-secondary) !important; }
+  .prazo-input-group label { color: var(--text-secondary) !important; }
+  .input-date {
+    background: var(--bg-hover) !important;
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+  }
+
+  /* Ícones e tags coloridas — versões mais escuras/saturadas para contraste no fundo claro */
+  .stat-blue   .stat-icon { color: #2563eb !important; }
+  .stat-purple .stat-icon { color: #7c3aed !important; }
+  .stat-orange .stat-icon { color: #c2410c !important; }
+  .stat-yellow .stat-icon { color: #b45309 !important; }
+  .stat-red    .stat-icon { color: #dc2626 !important; }
+  .stat-green  .stat-icon { color: #16a34a !important; }
+  .dept-icon   { color: #7c3aed !important; }
+  .dept-tag    { color: #7c3aed !important; }
+  .person-dept { color: #7c3aed !important; }
+
+  /* Modal de edição de tarefa */
+  .modal-box { background: var(--bg-surface) !important; border-color: var(--border) !important; }
+  .modal-header, .modal-footer { border-color: var(--border) !important; }
+  .modal-header h3 { color: var(--text-primary) !important; }
+  .modal-close { color: var(--text-secondary) !important; }
+  .modal-body label { color: var(--text-secondary) !important; }
+  .modal-input {
+    background: var(--bg-hover) !important;
+    border-color: var(--border) !important;
+    color: var(--text-primary) !important;
+  }
 }
 
 // ══════════════════════════════════════════════════════
