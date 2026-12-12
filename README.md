@@ -58,6 +58,10 @@ NODE_OPTIONS=--openssl-legacy-provider npx ng test --watch=false --browsers=Chro
 
 O deploy contínuo é configurado em `vercel.json`: `buildCommand` = `npm run build:dev` (`ng build --configuration=production --optimization=false`), saída em `dist/gerenciamento-tarefas-angular` e *rewrite* de todas as rotas para `index.html` (SPA). O branch padrão do repositório é `master`.
 
+## Deploy (Netlify)
+
+O arquivo `netlify.toml` define o build do Netlify: `npm ci --legacy-peer-deps && npm run build` (as versões do Angular CLI e do Angular core exigem `--legacy-peer-deps`), Node 18, `NODE_OPTIONS=--openssl-legacy-provider` (necessário para o Angular 13 com Node 17+), publicação em `dist/gerenciamento-tarefas-angular` e *redirect* de todas as rotas para `index.html` (SPA). As configurações do arquivo têm prioridade sobre as da interface do Netlify.
+
 ## Solução de problemas (erros no console do navegador)
 
 | Sintoma | Causa provável | O que fazer |
