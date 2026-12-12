@@ -4,10 +4,15 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AuthService } from './auth.service';
 import { SKIP_LOADING } from '../interceptors/loading-context';
+import { SKIP_ERROR_TOAST } from '../interceptors/error-context';
 
-/** Contexto usado para marcar uma requisição como "silenciosa": não aciona o overlay de tela cheia. */
+/** Contexto usado para marcar uma requisição como "silenciosa": não aciona o overlay de tela cheia nem toasts de erro. */
 function silentContext(silent: boolean): { context: HttpContext } {
-  return { context: new HttpContext().set(SKIP_LOADING, silent) };
+  return {
+    context: new HttpContext()
+      .set(SKIP_LOADING, silent)
+      .set(SKIP_ERROR_TOAST, silent)
+  };
 }
 
 @Injectable({ providedIn: 'root' })

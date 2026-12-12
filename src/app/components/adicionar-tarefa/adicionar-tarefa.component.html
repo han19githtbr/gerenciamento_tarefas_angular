@@ -5,7 +5,7 @@
           <!-- Header -->
           <div class="modal-header">
             <h5 class="modal-title" mat-dialog-title>{{data.title}}</h5>
-            <button type="button" class="close" mat-dialog-close>
+            <button type="button" class="close" mat-dialog-close aria-label="Fechar modal">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
@@ -43,6 +43,9 @@
                     <mat-error class="erro" *ngIf="form.get('titulo').hasError('required')">
                       O campo título é obrigatório.
                     </mat-error>
+                    <mat-error class="erro" *ngIf="form.get('titulo').hasError('apenasEspacos')">
+                      O título não pode conter apenas espaços em branco.
+                    </mat-error>
                   </div>
                 </div>
 
@@ -79,6 +82,9 @@
                   <div *ngIf="form.get('descricao')?.dirty || form.get('descricao')?.touched">
                     <mat-error class="erro" *ngIf="form.get('descricao').hasError('required')">
                       O campo descrição é obrigatório.
+                    </mat-error>
+                    <mat-error class="erro" *ngIf="form.get('descricao').hasError('apenasEspacos')">
+                      A descrição não pode conter apenas espaços em branco.
                     </mat-error>
                   </div>
                 </div>
@@ -131,8 +137,8 @@
                 </div>
 
                 <!-- Feedback inline da IA -->
-                <div class="ia-feedback" *ngIf="iaMensagem">
-                  <span class="ia-feedback__icon">🤖</span>
+                <div class="ia-feedback" *ngIf="iaMensagem" role="status" aria-live="polite">
+                  <span class="ia-feedback__icon" aria-hidden="true">🤖</span>
                   <span class="ia-feedback__text">{{ iaMensagem }}</span>
                 </div>
 

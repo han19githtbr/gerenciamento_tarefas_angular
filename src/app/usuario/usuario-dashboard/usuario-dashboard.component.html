@@ -13,9 +13,9 @@
 
     <div class="topbar-right">
       <!-- Notificações -->
-      <div class="notif-bell" *ngIf="notificacoes.length > 0">
+      <div class="notif-bell" *ngIf="notificacoes.length > 0" aria-label="Notificações pendentes" aria-live="polite">
         <span class="notif-count">{{ notificacoes.length }}</span>
-        🔔
+        <span aria-hidden="true">🔔</span>
       </div>
       <div class="user-chip">
         <span class="user-avatar">{{ userEmail[0]?.toUpperCase() }}</span>
@@ -27,8 +27,8 @@
   </header>
 
   <!-- Notification Banner -->
-  <div class="notif-banners" *ngIf="notificacoes.length > 0">
-    <div class="notif-item" *ngFor="let n of notificacoes"
+  <div class="notif-banners" *ngIf="notificacoes.length > 0" aria-live="polite">
+    <div class="notif-item" *ngFor="let n of notificacoes; trackBy: trackById"
         [class.notif-vencimento]="n.tipo === 'PRAZO_VENCIDO'">
 
       <!-- Notificação de prazo vencido: mostra as opções A e B -->
@@ -110,7 +110,7 @@
 
     <!-- Tasks -->
     <div class="tasks-list" *ngIf="!isLoading && minhasTarefas.length > 0">
-      <div class="task-card" *ngFor="let tarefa of minhasTarefas"
+      <div class="task-card" *ngFor="let tarefa of minhasTarefas; trackBy: trackById"
            [class.task-concluida]="tarefa.finalizado"
            [class.task-andamento]="tarefa.emAndamento && !tarefa.finalizado"
            [class.task-prazo-proximo]="isPrazoProximo(tarefa.prazo) && !tarefa.finalizado">

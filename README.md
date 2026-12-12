@@ -16,7 +16,31 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io), or run headless in CI:
+
+```bash
+NODE_OPTIONS=--openssl-legacy-provider npx ng test --watch=false --browsers=ChromeHeadless
+```
+
+## Melhorias de Engenharia e Padrões de Mercado Implementados
+
+- **Tratamento Global de Erros (`ErrorInterceptor` + `GlobalErrorHandler`):**
+  - `src/app/interceptors/error.interceptor.ts`: intercepta erros HTTP `401` (limpa token e redireciona para o login), `403`, `429` (rate limit nos endpoints de IA), `5xx` e falhas de rede (`status === 0`), exibindo toasts amigáveis com `ngx-toastr`.
+  - `src/app/interceptors/error-context.ts` (`SKIP_ERROR_TOAST`): `HttpContextToken` usado em requisições de polling em segundo plano (`AdminService`) para suprimir toasts em falhas transitórias.
+  - `src/app/config/global-error.handler.ts`: captura erros inesperados de runtime no cliente via `ErrorHandler`.
+- **RxJS Reativo sem Memory Leak:**
+  - `AdminDashboardComponent` (`interval(30000)`) e `UsuarioDashboardComponent` (`timer(30000, 30000)`) utilizam `takeUntil(this.destroy$)` no `ngOnDestroy` para encerrar assinaturas de polling automaticamente.
+- **Performance de Renderização (`trackBy`):**
+  - Adicionado `trackById` nos `*ngFor` de listas de tarefas e notificações nos dashboards de Admin e Usuário.
+- **Validação Customizada de Formulários:**
+  - `src/app/shared/validators/custom-validators.ts` (`naoApenasEspacosValidator`): impede preenchimento de campos obrigatórios apenas com espaços em branco no formulário reativo de `AdicionarTarefaComponent`.
+- **Acessibilidade (a11y / ARIA):**
+  - Atributos `aria-label`, `aria-current="page"`, `aria-hidden="true"` em ícones decorativos e `aria-live="polite"` nas áreas de notificações e feedback de IA.
+- **Qualidade de Código, Build & CI:**
+  - `.prettierrc` configurado para padronização de estilo.
+  - `.browserslistrc` ajustado (`not safari 18.5-18.6`, `not ios_saf 18.5-18.7`) para evitar erro de versão em range no `esbuild` durante o build de produção do Angular 13.
+  - `.github/workflows/ci.yml`: pipeline GitHub Actions executando `npm ci --legacy-peer-deps`, build de produção (`npm run build` com `NODE_OPTIONS=--openssl-legacy-provider`) e testes unitários em `ChromeHeadless`.
+  - Testes unitários (`src/app/interceptors/error.interceptor.spec.ts`, `src/app/services/ia.service.spec.ts`, `src/app/shared/validators/custom-validators.spec.ts`).
 
 ## Running end-to-end tests
 

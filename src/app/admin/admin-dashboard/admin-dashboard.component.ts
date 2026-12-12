@@ -1,4 +1,6 @@
 import { Component, OnInit, OnDestroy, NgZone } from '@angular/core';
+import { Subject, interval } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 //import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
@@ -44,7 +46,7 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
   tarefaEmEdicao: any = null;
   edicaoForm: { titulo: string; descricao: string; prazo: string; departamentoId: number | null } = { titulo: '', descricao: '', prazo: '', departamentoId: null };
 
-  private pollingInterval: any;
+  private readonly destroy$ = new Subject<void>();
 
   constructor(
     private auth: AuthService,
@@ -61,22 +63,27 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     this.carregarVencidas();
     this.verificarNotificacoesAdmin();
     this.verificarNotificacoesConclusao();
-    // Atualiza stats E mensagens a cada 30 segundos.
+    // Atualiza stats E mensagens a cada 30 segundos usando RxJS + takeUntil.
     // silent=true: são atualizações em segundo plano e não devem acionar
-    // o overlay de carregamento em tela cheia.
-    this.pollingInterval = setInterval(() => {
-      this.carregarStatsGerais(true);
-      this.carregarMensagensPendentes(true);
-      this.verificarNotificacoesAdmin(true);
-      this.verificarNotificacoesConclusao(true);
-      this.carregarVencidas(true);
-    }, 30000);
+    // o overlay de carregamento em tela cheia nem toasts de erro.
+    interval(30000)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => {
+        this.carregarStatsGerais(true);
+        this.carregarMensagensPendentes(true);
+        this.verificarNotificacoesAdmin(true);
+        this.verificarNotificacoesConclusao(true);
+        this.carregarVencidas(true);
+      });
   }
 
   ngOnDestroy(): void {
-    if (this.pollingInterval) {
-      clearInterval(this.pollingInterval);
-    }
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  trackById(index: number, item: any): any {
+    return item?.id ?? index;
   }
 
   carregarStatsGerais(silent = false): void {

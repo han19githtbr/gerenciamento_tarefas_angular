@@ -1,5 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
+import { Subject, timer } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { AuthService } from '../../services/auth.service';
 import { UsuarioService } from '../../services/usuario.service';
 
@@ -19,7 +21,7 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
   tarefasExpandidas: { [tarefaId: number]: boolean } = {};
   respostasVencimento: { [notifId: number]: string } = {};
   isLoading = true;
-  private pollingInterval: any;
+  private readonly destroy$ = new Subject<void>();
 
   // Stats
   get totalTarefas(): number { return this.minhasTarefas.length; }
@@ -162,8 +164,9 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
   }
 
   iniciarPollingNotificacoes(): void {
-    this.verificarNotificacoes();
-    this.pollingInterval = setInterval(() => this.verificarNotificacoes(), 120000);
+    timer(0, 120000)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => this.verificarNotificacoes());
   }
 
   verificarNotificacoes(): void {
@@ -223,7 +226,12 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
     this.auth.logoutUser();
   }
 
+  trackById(index: number, item: any): any {
+    return item?.id ?? index;
+  }
+
   ngOnDestroy(): void {
-    if (this.pollingInterval) clearInterval(this.pollingInterval);
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 }

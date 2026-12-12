@@ -9,6 +9,7 @@ import { Departamento } from 'src/app/model/Departamento.model';
 import { DepartamentoService } from 'src/app/services/departamento.service';
 //import { IaService } from 'src/app/services/ia.service';
 import { IaService } from '../../services/ia.service';
+import { naoApenasEspacosValidator } from '../../shared/validators/custom-validators';
 
 
 function getToastOptions() {
@@ -74,8 +75,8 @@ export class AdicionarTarefaComponent implements OnInit {
 
   ngOnInit() {
     this.form = this.fb.group({
-      titulo:        ['', [Validators.required, Validators.maxLength(255)]],
-      descricao:     ['', Validators.required],
+      titulo:        ['', [Validators.required, Validators.maxLength(255), naoApenasEspacosValidator()]],
+      descricao:     ['', [Validators.required, naoApenasEspacosValidator()]],
       prazo:         ['', [Validators.required, this.dataValida]],
       departamentoId: ['', Validators.required]
     });
