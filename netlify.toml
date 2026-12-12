@@ -1,0 +1,13 @@
+[build]
+  command = "npm ci --legacy-peer-deps && npm run build"
+  publish = "dist/gerenciamento-tarefas-angular"
+
+[build.environment]
+  NODE_VERSION = "18"
+  NODE_OPTIONS = "--openssl-legacy-provider"
+
+# SPA: devolve index.html para qualquer rota do Angular
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

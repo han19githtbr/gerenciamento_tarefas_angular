@@ -88,7 +88,7 @@
 **Ferramenta de build e gerenciamento de dependências** do Back-end. O `pom.xml` declara todas as dependências, plugins e configurações de compilação do projeto Java.
 
 ### Render
-**Plataforma de deploy** do Back-end. A aplicação Spring Boot é hospedada em `https://desafio-backend-java.onrender.com`, onde recebe as requisições do Front-end em produção.
+**Plataforma de deploy** do Back-end. O sistema roda como microserviços Spring Boot (`ms-gateway`, `ms-tarefas`, `ms-usuario`, `ms-departamento` e `ms-notificacao`). O Front-end em produção se comunica apenas com o API Gateway, hospedado em `https://desafio-backend-java-7gy7.onrender.com`.
 
 ---
 
@@ -99,8 +99,8 @@
 | Protocolo | REST (HTTP/HTTPS) |
 | Formato de dados | JSON |
 | Autenticação | JWT Bearer Token via Header `Authorization` |
-| CORS | Configurado globalmente no `SecurityConfig` do Back-end |
-| URL de produção (API) | `https://desafio-backend-java.onrender.com` |
+| CORS | Configurado globalmente no API Gateway (`GatewaySecurityConfig`) |
+| URL de produção (API Gateway) | `https://desafio-backend-java-7gy7.onrender.com` |
 | URL de produção (Front) | `https://gerenciamento-tarefas-angular.vercel.app` |
 
 ---
