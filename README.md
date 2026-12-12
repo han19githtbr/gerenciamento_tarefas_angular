@@ -42,6 +42,30 @@ NODE_OPTIONS=--openssl-legacy-provider npx ng test --watch=false --browsers=Chro
   - `.github/workflows/ci.yml`: pipeline GitHub Actions executando `npm ci --legacy-peer-deps`, build de produção (`npm run build` com `NODE_OPTIONS=--openssl-legacy-provider`) e testes unitários em `ChromeHeadless`.
   - Testes unitários (`src/app/interceptors/error.interceptor.spec.ts`, `src/app/services/ia.service.spec.ts`, `src/app/shared/validators/custom-validators.spec.ts`).
 
+## Configuração de ambientes e API
+
+| Arquivo | Uso | `apiUrl` |
+|---|---|---|
+| `src/environments/environment.ts` | Desenvolvimento local (`ng serve`) | `http://localhost:8090` |
+| `src/environments/environment.prod.ts` | Build de produção (substitui `environment.ts` via `fileReplacements` no `angular.json`) | `https://desafio-backend-java-7gy7.onrender.com` |
+
+- O `apiUrl` de produção deve ser a URL pública do **API Gateway** (`ms-gateway`) exibida no painel do Render, incluindo qualquer sufixo que o Render tenha acrescentado ao nome do serviço. O front nunca deve chamar os microserviços diretamente.
+- Se o gateway for recriado ou trocado no Render, atualize `apiUrl` em `environment.prod.ts` e faça novo deploy do front.
+- Ao subir o back-end localmente com Docker Compose, o gateway fica em `http://localhost:8080`: ajuste o `apiUrl` de `environment.ts` para essa URL (ou defina `PORT=8090` no `ms-gateway`).
+- O `departamento.service.ts` registra no console `API URL em produção` e `Controller URL`, o que permite conferir rapidamente para qual servidor o front está apontando.
+
+## Deploy (Vercel)
+
+O deploy contínuo é configurado em `vercel.json`: `buildCommand` = `npm run build:dev` (`ng build --configuration=production --optimization=false`), saída em `dist/gerenciamento-tarefas-angular` e *rewrite* de todas as rotas para `index.html` (SPA). O branch padrão do repositório é `master`.
+
+## Solução de problemas (erros no console do navegador)
+
+| Sintoma | Causa provável | O que fazer |
+|---|---|---|
+| Várias requisições a `/departamentos`, `/tarefas/*`, `/pessoas/*`, `/notificacoes/*` ou `/admin/*` retornam `500` com corpo `{timestamp, path, status, error, requestId}` | O gateway do back-end não consegue encaminhar a chamada (por exemplo, `apiUrl` apontando para um serviço do Render sem as variáveis `MS_*_URL`, ou microserviço fora do ar) | Conferir o `apiUrl` em `environment.prod.ts` e o ambiente do gateway; ver a seção de solução de problemas do README do back-end |
+| Primeira chamada demora cerca de um minuto | Serviços do Render Free hibernam após inatividade | Aguardar e recarregar |
+| `Uncaught ReferenceError: GmailAcrobatFteCoachmark is not defined` / `showOneChild is not defined` | Erros de extensões do navegador (Gmail/Acrobat), não da aplicação | Ignorar ou testar em janela anônima |
+
 ## Running end-to-end tests
 
 Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
