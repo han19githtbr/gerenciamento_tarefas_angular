@@ -12,6 +12,14 @@
     </div>
 
     <div class="topbar-right">
+      <!-- PWA: instalar app e ativar alertas no celular -->
+      <button *ngIf="pwa.podeInstalar$ | async" type="button" class="btn-pwa" (click)="pwa.instalar()">
+        📲 Instalar app
+      </button>
+      <button *ngIf="(pwa.estadoPush$ | async) === 'inativo'" type="button" class="btn-pwa"
+              (click)="ativarAlertas()" title="Receba um aviso quando faltar 1 dia para uma tarefa vencer">
+        🔔 Ativar alertas
+      </button>
       <!-- Notificações -->
       <div class="notif-bell" *ngIf="notificacoes.length > 0" aria-label="Notificações pendentes" aria-live="polite">
         <span class="notif-count">{{ notificacoes.length }}</span>

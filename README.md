@@ -174,3 +174,13 @@ A solução é chamar o ng direto do projeto, sem usar o global:
 npx ng serve
 
 [![My Skills](https://skillicons.dev/icons?i=angular)](https://skillicons.dev)
+
+## PWA e alertas de vencimento (Android)
+
+O app é um PWA instalável (`src/manifest.webmanifest`, `src/sw.js`, ícones em `src/assets/icons`).
+
+- **Instalar:** abra o site no Chrome do Android (HTTPS) → botão **📲 Instalar app** no portal do colaborador (ou menu ⋮ → *Instalar app*).
+- **Alertas:** no portal, toque em **🔔 Ativar alertas** e permita as notificações. Quando faltar 1 dia para uma tarefa vencer, o back-end gera o aviso com IA e envia por Web Push, mesmo com o app fechado.
+- **Número no ícone:** o service worker usa a Badging API (`navigator.setAppBadge`) com o total de notificações não lidas. No Android o launcher decide como exibir (ponto ou número; cada lembrete também fica como notificação separada na bandeja).
+- O service worker só é registrado no build de produção. Se atualizar o `sw.js`, altere `VERSION` para limpar o cache antigo.
+- Requer as variáveis `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` no `ms-notificacao` (veja o README do back-end).

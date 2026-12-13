@@ -4,6 +4,7 @@ import { Subject, timer } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { AuthService } from '../../services/auth.service';
 import { UsuarioService } from '../../services/usuario.service';
+import { PwaService } from '../../services/pwa.service';
 
 @Component({
   selector: 'app-usuario-dashboard',
@@ -32,13 +33,17 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
   constructor(
     private auth: AuthService,
     private usuarioService: UsuarioService,
-    private router: Router
+    private router: Router,
+    public pwa: PwaService
   ) {}
 
   ngOnInit(): void {
     this.userEmail = this.auth.getUserEmail();
     this.carregarMinhasTarefas();
     this.iniciarPollingNotificacoes();
+    // PWA: garante a inscrição de push deste aparelho e recarrega a lista quando chega um alerta
+    this.pwa.sincronizar();
+    this.pwa.pushRecebido$.pipe(takeUntil(this.destroy$)).subscribe(() => this.verificarNotificacoes());
   }
 
   carregarMinhasTarefas(): void {
@@ -173,6 +178,7 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
     this.usuarioService.getNotificacoes().subscribe({
       next: (notifs: any[]) => {
         this.notificacoes = notifs || [];
+        this.pwa.atualizarBadge(this.notificacoes.length);
       },
       error: () => {}
     });
@@ -182,6 +188,7 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
     this.usuarioService.marcarNotificacaoLida(notif.id).subscribe({
       next: () => {
         this.notificacoes = this.notificacoes.filter(n => n.id !== notif.id);
+        this.pwa.atualizarBadge(this.notificacoes.length);
       },
       error: () => {}
     });
@@ -197,6 +204,7 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
       next: () => {
         // Remove a notificação do banner após resposta
         this.notificacoes = this.notificacoes.filter(n => n.id !== notif.id);
+        this.pwa.atualizarBadge(this.notificacoes.length);
       },
       error: () => alert('Erro ao enviar resposta.')
     });
@@ -222,8 +230,14 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
     return diff > 0 && diff < 86400000 * 2;
   }
 
-  logout(): void {
+  async logout(): Promise<void> {
+    // remove este aparelho do usuário no servidor enquanto o token ainda é válido
+    await this.pwa.desativarNesteAparelho();
     this.auth.logoutUser();
+  }
+
+  ativarAlertas(): void {
+    this.pwa.ativarPush();
   }
 
   trackById(index: number, item: any): any {
