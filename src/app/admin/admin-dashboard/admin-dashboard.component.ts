@@ -263,6 +263,14 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
 
 
 
+  /** Até 5 tarefas não concluídas com prazo, ordenadas pelo prazo mais próximo. */
+  get proximosPrazos(): any[] {
+    return (this.todasTarefas || [])
+      .filter(t => !t.finalizado && t.prazo)
+      .sort((a, b) => new Date(a.prazo).getTime() - new Date(b.prazo).getTime())
+      .slice(0, 5);
+  }
+
   getStatusBadge(tarefa: any): string {
     if (tarefa.finalizado) return 'concluida';
     if (tarefa.vencida) return 'vencida';

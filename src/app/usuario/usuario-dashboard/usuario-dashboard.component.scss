@@ -1,21 +1,21 @@
-$bg: #0f2027;
-$bg2: #1a2f3a;
+$bg: #0b0e14;
+$bg2: #11151d;
 $surface: rgba(255,255,255,0.04);
 $border: rgba(255,255,255,0.08);
-$accent: #00b4d8;
+$accent: #818cf8;
 $text: #e8eef2;
-$muted: rgba(255,255,255,0.45);
+$muted: #8e98b0;
 $green: #22c55e;
 $yellow: #eab308;
-$red: #e94560;
+$red: #ef4444;
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 .user-layout {
   min-height: 100vh;
-  background: linear-gradient(160deg, #0f2027 0%, #203a43 60%, #2c5364 100%);
+  background: var(--bg-base);
   color: $text;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: var(--font-ui);
 }
 
 // ── Topbar ────────────────────────────────────────────
@@ -23,7 +23,7 @@ $red: #e94560;
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(15,32,39,0.85);
+  background: rgba(11,14,20,0.85);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid $border;
   padding: 0.9rem 2rem;
@@ -62,7 +62,7 @@ $red: #e94560;
         width: 24px; height: 24px;
         background: $accent; border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
-        font-size: 0.75rem; font-weight: 700; color: #0f2027;
+        font-size: 0.75rem; font-weight: 700; color: #0b0e14;
       }
       .user-email-short { font-size: 0.8rem; color: $muted; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     }
@@ -161,8 +161,8 @@ $red: #e94560;
 }
 
 .btn-excluir-mini:hover {
-  background: rgba(233, 69, 96, 0.15);
-  border-color: rgba(233, 69, 96, 0.38);
+  background: rgba(99,102,241, 0.15);
+  border-color: rgba(99,102,241, 0.38);
   color: #fb7185;
 }
 
@@ -172,7 +172,7 @@ $red: #e94560;
 
 .msg-oculta-hint {
   font-size: 0.75rem;
-  color: rgba(255,255,255,0.25);
+  color: var(--text-muted);
   font-style: italic;
   margin-top: 0.15rem;
 
@@ -247,6 +247,7 @@ $red: #e94560;
   &.task-concluida { opacity: 0.7; border-left: 3px solid $green; }
   &.task-andamento { border-left: 3px solid $accent; }
   &.task-prazo-proximo { border-left: 3px solid $yellow; }
+  &.task-vencida { border-left: 3px solid $red; background: rgba($red, 0.05); }
 }
 
 .task-header {
@@ -288,12 +289,12 @@ $red: #e94560;
 }
 
 .btn-iniciar {
-  background: linear-gradient(135deg, $accent, #0096b7);
-  border: none; color: #0f2027;
+  background: var(--brand-gradient);
+  border: none; color: #fff;
   padding: 0.55rem 1.1rem; border-radius: 8px;
   font-size: 0.85rem; font-weight: 700; cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
-  &:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba($accent, 0.35); }
+  &:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(99,102,241,0.4); }
 }
 
 .status-pill {
@@ -302,6 +303,7 @@ $red: #e94560;
 
   &.andamento-pill { background: rgba($accent, 0.12); color: $accent; }
   &.concluida-pill { background: rgba($green, 0.12); color: $green; }
+  &.vencida-pill   { background: rgba($red, 0.14); color: #fca5a5; }
 
   .pulse-dot {
     width: 8px; height: 8px; border-radius: 50%; background: $accent;
@@ -319,6 +321,7 @@ $red: #e94560;
   &.status-concluida { background: rgba($green, 0.15); color: $green; }
   &.status-andamento { background: rgba($accent, 0.15); color: $accent; }
   &.status-pendente  { background: rgba($yellow, 0.15); color: $yellow; }
+  &.status-vencida   { background: rgba($red, 0.16); color: #fca5a5; }
 }
 
 .btn-msg-toggle {
@@ -329,7 +332,7 @@ $red: #e94560;
   &:hover { background: rgba(255,255,255,0.1); color: $text; }
 
   .msg-count {
-    background: $accent; color: #0f2027;
+    background: #6366f1; color: #fff;
     width: 18px; height: 18px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     font-size: 0.7rem; font-weight: 700;
@@ -387,7 +390,7 @@ $red: #e94560;
 
   .btn-enviar {
     align-self: flex-end;
-    background: $accent; border: none; color: #0f2027;
+    background: $accent; border: none; color: #0b0e14;
     padding: 0.55rem 1.2rem; border-radius: 8px;
     font-size: 0.85rem; font-weight: 700; cursor: pointer;
     transition: all 0.2s;
@@ -761,7 +764,7 @@ $ia-glow:       rgba(124, 58, 237, 0.18);
     font-family: inherit;
     transition: border-color 0.2s, box-shadow 0.2s;
 
-    &::placeholder { color: rgba(255,255,255,0.3); }
+    &::placeholder { color: var(--text-muted); }
 
     &:focus {
       border-color: $ia-purple;

@@ -24,12 +24,12 @@ import { PwaService } from './services/pwa.service';
       position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       z-index: 9999; display: flex; align-items: center; gap: 10px;
       padding: 10px 12px; border-radius: 12px; color: #e8eef2;
-      background: #1a2f3a; border: 1px solid rgba(0,180,216,.5); box-shadow: 0 6px 24px rgba(0,0,0,.4);
+      background: #11151d; border: 1px solid rgba(0,180,216,.5); box-shadow: 0 6px 24px rgba(0,0,0,.4);
       font-size: .9rem;
     }
     .pwa-install-banner span { flex: 1; }
     .pwa-install-btn { border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 700;
-      background: #00b4d8; color: #04222b; cursor: pointer; }
+      background: #6366f1; color: #04222b; cursor: pointer; }
     .pwa-install-close { border: 0; background: transparent; color: #e8eef2; font-size: 1rem; cursor: pointer; }
   `]
 })

@@ -9,8 +9,8 @@
         <circle cx="20" cy="20" r="5" fill="white"/>
         <defs>
           <linearGradient id="sbGrad" x1="0" y1="0" x2="40" y2="40">
-            <stop offset="0%" stop-color="#e94560"/>
-            <stop offset="100%" stop-color="#7b2ff7"/>
+            <stop offset="0%" stop-color="#6366f1"/>
+            <stop offset="100%" stop-color="#8b5cf6"/>
           </linearGradient>
         </defs>
       </svg>
@@ -76,7 +76,7 @@
           </svg>
           {{ isRefreshing ? 'Atualizando...' : 'Atualizar' }}
         </button>
-        <button type="button" class="btn-back" (click)="logout()">← Tela Inicial</button>
+        <button type="button" class="btn-back" (click)="logout()"><i class="fas fa-arrow-left" aria-hidden="true"></i> Tela Inicial</button>
       </div>
     </header>
 
@@ -99,12 +99,12 @@
           <span class="notif-text">{{ notif.mensagem }}</span>
         </div>
         <div class="notif-actions">
-          <span class="notif-cta">Ver →</span>
+          <span class="notif-cta">Ver <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
           <button
             class="notif-dismiss"
             (click)="$event.stopPropagation(); dispensarNotificacaoAdmin(notif)"
             title="Dispensar"
-          >✕</button>
+          ><i class="fas fa-times" aria-hidden="true"></i></button>
         </div>
       </div>
     </div>
@@ -113,7 +113,7 @@
     <!-- NOTIFICAÇÕES DE CONCLUSÃO DE TAREFA -->
     <div *ngIf="notificacoesConclusao.length > 0" class="conclusao-notif-stack">
       <div class="conclusao-notif-header">
-        <span class="conclusao-icon">✅</span>
+        <span class="conclusao-icon"><i class="fas fa-check-circle" aria-hidden="true"></i></span>
         <strong>Solicitações de Conclusão</strong>
         <span class="conclusao-count">{{ notificacoesConclusao.length }}</span>
       </div>
@@ -124,10 +124,10 @@
         </div>
         <div class="conclusao-notif-actions">
           <button class="btn-aprovar-conclusao" (click)="aprovarConclusao(notif.id, notif.tarefaId)">
-            ✅ Aprovar
+            <i class="fas fa-check-circle" aria-hidden="true"></i> Aprovar
           </button>
           <button class="btn-espera-conclusao" (click)="deixarNaEspera(notif.id)">
-            ⏳ Deixar na Espera
+            <i class="fas fa-hourglass-half" aria-hidden="true"></i> Deixar na Espera
           </button>
         </div>
       </div>
@@ -227,6 +227,21 @@
           {{ statsGerais.concluidas }} de {{ statsGerais.totalTarefas }} tarefas concluídas
         </span>
       </div>
+
+      <div class="deadlines-section">
+        <h2><i class="fas fa-calendar-check" aria-hidden="true"></i> Próximos prazos</h2>
+        <ul *ngIf="proximosPrazos.length > 0; else semPrazos">
+          <li *ngFor="let t of proximosPrazos">
+            <span class="dl-title">{{ t.titulo }}</span>
+            <span class="dl-dept">{{ t.departamento }}</span>
+            <span class="dl-date" [class.late]="t.vencida">
+              <i class="fas" [ngClass]="t.vencida ? 'fa-exclamation-triangle' : 'fa-calendar-alt'" aria-hidden="true"></i>
+              {{ t.prazo | date:'dd/MM/yyyy' }}
+            </span>
+          </li>
+        </ul>
+        <ng-template #semPrazos><p class="dl-empty">Nenhuma tarefa pendente com prazo.</p></ng-template>
+      </div>
     </div>
 
     <!-- TAREFAS TAB -->
@@ -275,7 +290,7 @@
               </td>
               <td>
                 <button class="btn-edit-task" (click)="abrirEdicaoTarefa(t)" title="Editar tarefa">
-                  ✏️ Editar
+                  <i class="fas fa-pen" aria-hidden="true"></i> Editar
                 </button>
               </td>
             </tr>
@@ -364,13 +379,13 @@
                 <button class="btn-msg-action btn-ocultar"
                         (click)="toggleOcultarMensagem(msg.id)"
                         [title]="mensagensOcultas.has(msg.id) ? 'Mostrar mensagem' : 'Ocultar mensagem'">
-                  {{ mensagensOcultas.has(msg.id) ? '👁' : '🙈' }}
+                  <i class="fas" [ngClass]="mensagensOcultas.has(msg.id) ? 'fa-eye' : 'fa-eye-slash'" aria-hidden="true"></i>
                 </button>
                 <button class="btn-msg-action btn-excluir-msg"
                         (click)="excluirMensagemAdmin(msg.id)"
                         [disabled]="excluindoMensagem[msg.id]"
                         title="Excluir mensagem">
-                  {{ excluindoMensagem[msg.id] ? '⏳' : '🗑' }}
+                  <i class="fas" [ngClass]="excluindoMensagem[msg.id] ? 'fa-hourglass-half' : 'fa-trash-alt'" aria-hidden="true"></i>
                 </button>
               </div>
             </div>
@@ -389,7 +404,7 @@
               </div>
             </div>
             <div class="msg-oculta-hint" *ngIf="mensagensOcultas.has(msg.id)">
-              Mensagem oculta — <span (click)="toggleOcultarMensagem(msg.id)">clique no 👁 para ver</span>
+              Mensagem oculta — <span (click)="toggleOcultarMensagem(msg.id)">clique em <i class="fas fa-eye" aria-hidden="true"></i> para ver</span>
             </div>
           </div>
         </div>
@@ -397,7 +412,7 @@
 
       <div class="empty-state" *ngIf="mensagensPendentes.length === 0">
         <svg viewBox="0 0 48 48" fill="none" width="48"><circle cx="24" cy="24" r="24" fill="rgba(255,255,255,0.05)"/><path d="M8 16a4 4 0 014-4h24a4 4 0 014 4v16a4 4 0 01-4 4H12a4 4 0 01-4-4V16z" stroke="rgba(255,255,255,0.15)" stroke-width="2"/><path d="M8 20l16 10L40 20" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-linecap="round"/></svg>
-        Nenhuma mensagem pendente. Ótimo trabalho! 🎉
+        Nenhuma mensagem pendente. Ótimo trabalho!
       </div>
     </div>
 
@@ -407,7 +422,7 @@
       <div class="vencidas-panel__header" (click)="expandedVencidas = !expandedVencidas">
         <div class="vencidas-panel__title">
           <span class="vencidas-dot"></span>
-          <h3>⚠️ Tarefas Vencidas</h3>
+          <h3><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Tarefas Vencidas</h3>
           <span class="vencidas-count">{{ tarefasVencidas.length }}</span>
         </div>
         <i class="fa" [ngClass]="expandedVencidas ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
@@ -436,7 +451,7 @@
                     class="input-date"
                     [min]="today" />
               <button class="btn-prorrogar" (click)="prorrogarTarefa(t.id)">
-                <i class="fa fa-calendar-plus-o"></i> Prorrogar
+                <i class="fa fa-calendar-plus"></i> Prorrogar
               </button>
             </div>
             <button class="btn-encerrar" (click)="encerrarTarefa(t.id)">
@@ -454,8 +469,8 @@
     <div class="modal-overlay" *ngIf="tarefaEmEdicao" (click)="fecharEdicaoTarefa()">
       <div class="modal-box" (click)="$event.stopPropagation()">
         <div class="modal-header">
-          <h3>✏️ Editar Tarefa</h3>
-          <button class="modal-close" (click)="fecharEdicaoTarefa()">✕</button>
+          <h3><i class="fas fa-pen" aria-hidden="true"></i> Editar Tarefa</h3>
+          <button class="modal-close" (click)="fecharEdicaoTarefa()"><i class="fas fa-times" aria-hidden="true"></i></button>
         </div>
         <div class="modal-body">
           <label>Título</label>
@@ -469,7 +484,7 @@
         </div>
         <div class="modal-footer">
           <button class="btn-encerrar" (click)="fecharEdicaoTarefa()">Cancelar</button>
-          <button class="btn-prorrogar" (click)="salvarEdicaoTarefa()">💾 Salvar</button>
+          <button class="btn-prorrogar" (click)="salvarEdicaoTarefa()"><i class="fas fa-save" aria-hidden="true"></i> Salvar</button>
         </div>
       </div>
     </div>
