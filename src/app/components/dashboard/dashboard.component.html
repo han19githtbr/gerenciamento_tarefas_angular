@@ -39,14 +39,14 @@
         <span>Departamentos</span>
       </a>
       <a class="topbar__nav-item" (click)="salvarTarefa()" href="javascript:void(0)">
-        <i class="fa fa-check-square-o"></i>
+        <i class="fa fa-check-square"></i>
         <span>Tarefas</span>
       </a>
     </nav>
 
     <div class="topbar__actions">
       <button class="btn-icon" (click)="recarregarTudo()" title="Recarregar dados">
-        <i class="fa fa-refresh"></i>
+        <i class="fa fa-sync-alt"></i>
       </button>
     </div>
   </header>
@@ -88,11 +88,11 @@
 
       <div class="stat-card stat-card--amber"
           [class.stat-card--blinking]="(tarefasVencidas$ | async) > 0">
-        <div class="stat-card__icon"><i class="fa fa-clock-o"></i></div>
+        <div class="stat-card__icon"><i class="fa fa-clock"></i></div>
         <div class="stat-card__body">
           <span class="stat-card__value">{{ (tarefasVencidas$ | async) ?? 0 }}</span>
           <span class="stat-card__label">
-            {{ (tarefasVencidas$ | async) > 0 ? '⚠️ Vencidas' : 'Pendentes' }}
+            {{ (tarefasVencidas$ | async) > 0 ? 'Vencidas' : 'Pendentes' }}
           </span>
         </div>
         <div class="stat-card__glow"></div>
@@ -164,10 +164,10 @@
                 <td class="col-actions">
                   <div class="action-btns">
                     <button class="btn-action btn-action--danger" (click)="removerPessoa(item)" title="Remover">
-                      <i class="fa fa-trash"></i>
+                      <i class="fa fa-trash-alt"></i>
                     </button>
                     <button class="btn-action btn-action--edit" (click)="alterarPessoa(i, item)" title="Editar">
-                      <i class="fa fa-pencil"></i>
+                      <i class="fa fa-pen"></i>
                     </button>
                   </div>
                 </td>
@@ -212,7 +212,7 @@
             <ng-container *ngIf="departamentos$ | async as departamentos">
               <tr *ngIf="departamentos.length === 0">
                 <td colspan="4" class="empty-state">
-                  <i class="fa fa-building-o"></i>
+                  <i class="fa fa-building"></i>
                   <span>Nenhum departamento cadastrado</span>
                 </td>
               </tr>
@@ -239,10 +239,10 @@
                 <td class="col-actions">
                   <div class="action-btns">
                     <button class="btn-action btn-action--danger" (click)="removerDepartamento(item)" title="Remover">
-                      <i class="fa fa-trash"></i>
+                      <i class="fa fa-trash-alt"></i>
                     </button>
                     <button class="btn-action btn-action--edit" (click)="alterarDepartamento(i, item)" title="Editar">
-                      <i class="fa fa-pencil"></i>
+                      <i class="fa fa-pen"></i>
                     </button>
                   </div>
                 </td>
@@ -290,7 +290,7 @@
             <ng-container *ngIf="tarefas$ | async as tarefas">
               <tr *ngIf="tarefas.length === 0">
                 <td colspan="7" class="empty-state">
-                  <i class="fa fa-check-square-o"></i>
+                  <i class="fa fa-check-square"></i>
                   <span>Nenhuma tarefa cadastrada. Clique em "Nova Tarefa" para começar.</span>
                 </td>
               </tr>
@@ -324,10 +324,10 @@
                 <td class="col-actions">
                   <div class="action-btns">
                     <button class="btn-action btn-action--danger" (click)="removerTarefa(item)" title="Remover">
-                      <i class="fa fa-trash"></i>
+                      <i class="fa fa-trash-alt"></i>
                     </button>
                     <button class="btn-action btn-action--edit" (click)="alterarTarefa(item)" title="Editar">
-                      <i class="fa fa-pencil"></i>
+                      <i class="fa fa-pen"></i>
                     </button>
                   </div>
                 </td>
@@ -364,7 +364,7 @@
                           [disabled]="tarefa.vencida || tarefa.isPrazoVencido">
                 <span [style.color]="(tarefa.vencida || tarefa.isPrazoVencido) ? '#ef4444' : 'inherit'">
                   {{ tarefa.titulo }}
-                  <small *ngIf="tarefa.vencida || tarefa.isPrazoVencido"> — ⚠️ Prazo vencido</small>
+                  <small *ngIf="tarefa.vencida || tarefa.isPrazoVencido"> — <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Prazo vencido</small>
                 </span>
               </mat-option>
             </mat-select>
@@ -493,7 +493,7 @@
                     <!-- Feature 5: badge "Vencida" com aviso ao admin -->
                     <span *ngIf="!tarefa.finalizado && (tarefa.vencida || tarefa.isPrazoVencido)"
                           class="badge-vencida badge-vencida--blink">
-                      <i class="fa fa-clock-o"></i> Vencida
+                      <i class="fa fa-clock"></i> Vencida
                     </span>
                   </div>
                 </td>

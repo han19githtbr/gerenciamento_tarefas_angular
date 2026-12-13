@@ -18,13 +18,13 @@
 
 .bg-glow--red {
   width: 600px; height: 600px;
-  background: radial-gradient(circle, #e94560, transparent);
+  background: radial-gradient(circle, #6366f1, transparent);
   top: -200px; left: -150px;
 }
 
 .bg-glow--blue {
   width: 500px; height: 500px;
-  background: radial-gradient(circle, #00b4d8, transparent);
+  background: radial-gradient(circle, #38bdf8, transparent);
   bottom: -150px; right: -100px;
 }
 
@@ -49,7 +49,7 @@
 .home-logo svg {
   width: 72px;
   height: 72px;
-  filter: drop-shadow(0 0 24px rgba(233,69,96,0.4));
+  filter: drop-shadow(0 0 24px rgba(99,102,241,0.4));
 }
 
 h1 {
@@ -60,7 +60,7 @@ h1 {
   letter-spacing: -0.5px;
 
   span {
-    background: linear-gradient(135deg, #e94560, #7b2ff7);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -68,7 +68,7 @@ h1 {
 }
 
 p {
-  color: rgba(255,255,255,0.4);
+  color: var(--text-muted);
   font-size: 0.9rem;
   margin: 0;
 }
@@ -123,7 +123,7 @@ p {
 
     span {
       font-size: 0.78rem;
-      color: rgba(255,255,255,0.4);
+      color: var(--text-muted);
     }
   }
 
@@ -145,18 +145,18 @@ p {
 
   .option-icon {
     background: rgba(0,180,216,0.15);
-    color: #00b4d8;
+    color: #38bdf8;
   }
 }
 
 .btn-admin {
-  border-color: rgba(233,69,96,0.2);
+  border-color: rgba(99,102,241,0.2);
 
-  &:hover { border-color: rgba(233,69,96,0.4); }
+  &:hover { border-color: rgba(99,102,241,0.4); }
 
   .option-icon {
-    background: rgba(233,69,96,0.15);
-    color: #e94560;
+    background: rgba(99,102,241,0.15);
+    color: #6366f1;
   }
 }
 

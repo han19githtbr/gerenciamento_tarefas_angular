@@ -16,8 +16,8 @@
 .grid-overlay {
   position: absolute; inset: 0;
   background-image:
-    linear-gradient(rgba(0,198,251,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,198,251,0.03) 1px, transparent 1px);
+    linear-gradient(rgba(129,140,248,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129,140,248,0.03) 1px, transparent 1px);
   background-size: 60px 60px;
   pointer-events: none;
 }
@@ -37,13 +37,13 @@
 }
 .bg-orb--2 {
   width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(0,198,251,0.15), transparent 70%);
+  background: radial-gradient(circle, rgba(129,140,248,0.15), transparent 70%);
   bottom: -150px; left: -100px;
   animation-delay: -3s;
 }
 .bg-orb--3 {
   width: 250px; height: 250px;
-  background: radial-gradient(circle, rgba(0,198,251,0.08), transparent 70%);
+  background: radial-gradient(circle, rgba(129,140,248,0.08), transparent 70%);
   top: 40%; left: 15%;
   animation-delay: -5s;
 }
@@ -84,7 +84,7 @@
   position: absolute;
   top: 0; left: 10%; right: 10%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0,198,251,0.7), rgba(0,91,234,0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(129,140,248,0.7), rgba(139,92,246,0.5), transparent);
 }
 
 .login-logo {
@@ -93,13 +93,13 @@
   display: flex; align-items: center; justify-content: center;
 
   svg { width: 72px; height: 72px; position: relative; z-index: 1;
-    filter: drop-shadow(0 0 20px rgba(0,198,251,0.6)) drop-shadow(0 0 40px rgba(0,91,234,0.3)); }
+    filter: drop-shadow(0 0 20px rgba(129,140,248,0.6)) drop-shadow(0 0 40px rgba(0,91,234,0.3)); }
 }
 
 .logo-ring {
   position: absolute; inset: -6px;
   border-radius: 50%;
-  border: 1px solid rgba(0,198,251,0.3);
+  border: 1px solid rgba(129,140,248,0.3);
   animation: ringPulse 3s ease-in-out infinite;
 
   &::before {
@@ -117,9 +117,9 @@
 
 .login-badge {
   display: flex; align-items: center; gap: 7px;
-  background: rgba(0,198,251,0.08);
-  color: #00c6fb;
-  border: 1px solid rgba(0,198,251,0.2);
+  background: rgba(129,140,248,0.08);
+  color: #818cf8;
+  border: 1px solid rgba(129,140,248,0.2);
   border-radius: 20px;
   padding: 5px 16px;
   font-size: 0.72rem;
@@ -131,8 +131,8 @@
 .badge-dot {
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: #00c6fb;
-  box-shadow: 0 0 8px #00c6fb;
+  background: #818cf8;
+  box-shadow: 0 0 8px #818cf8;
   animation: dotPulse 2s ease-in-out infinite;
 }
 
@@ -149,14 +149,14 @@ h1 {
   font-weight: 700;
   color: #fff;
   letter-spacing: -0.5px;
-  span { color: #00c6fb; }
+  span { color: #818cf8; }
 }
 
 .login-subtitle {
   margin: 0;
   font-size: 0.82rem;
   font-weight: 500;
-  color: rgba(255,255,255,0.35);
+  color: var(--text-muted);
   letter-spacing: 0.5px;
   text-transform: uppercase;
 }
@@ -164,7 +164,7 @@ h1 {
 .login-desc {
   margin: 0;
   font-size: 0.88rem;
-  color: rgba(255,255,255,0.45);
+  color: var(--text-muted);
   line-height: 1.7;
 }
 
@@ -186,7 +186,7 @@ h1 {
   gap: 12px;
   text-align: left;
   font-size: 0.875rem;
-  color: rgba(255,255,255,0.65);
+  color: var(--text-secondary);
 }
 
 .feature-icon {
@@ -196,7 +196,7 @@ h1 {
   flex-shrink: 0;
 
   &--yellow { background: rgba(255,214,0,0.12); color: #ffd600; }
-  &--blue   { background: rgba(0,198,251,0.12); color: #00c6fb; }
+  &--blue   { background: rgba(129,140,248,0.12); color: #818cf8; }
   &--green  { background: rgba(0,230,118,0.12); color: #00e676; }
 }
 
@@ -230,9 +230,9 @@ h1 {
   gap: 12px;
   padding: 13px 20px;
   background: #000000;
-  border: 1px solid #00c6fb;
+  border: 1px solid #818cf8;
   border-radius: 12px;
-  color: #00c6fb;
+  color: #818cf8;
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
@@ -262,15 +262,15 @@ h1 {
 
 .footer-link {
   display: inline-flex; align-items: center; gap: 6px;
-  color: rgba(255,255,255,0.3);
+  color: var(--text-muted);
   font-size: 0.82rem;
   cursor: pointer;
   text-decoration: none;
   transition: color 0.2s;
-  &:hover { color: rgba(255,255,255,0.7); }
+  &:hover { color: var(--text-secondary); }
 }
 
-.sep { color: rgba(255,255,255,0.15); font-size: 0.75rem; }
+.sep { color: var(--text-muted); font-size: 0.75rem; }
 
 
 /* ── FOOTER NAV ─────────────────────────────────────── */
@@ -307,21 +307,21 @@ h1 {
   &:hover {
     background: rgba(255,255,255,0.1);
     border-color: rgba(255,255,255,0.15);
-    color: rgba(255,255,255,0.85);
+    color: var(--text-primary);
     transform: translateX(-2px);
   }
 }
 
 .nav-pill--admin {
-  background: rgba(233,69,96,0.1);
-  border-color: rgba(233,69,96,0.25);
+  background: rgba(99,102,241,0.1);
+  border-color: rgba(99,102,241,0.25);
   color: #ff8fa3;
 
   &:hover {
-    background: rgba(233,69,96,0.2);
-    border-color: rgba(233,69,96,0.5);
+    background: rgba(99,102,241,0.2);
+    border-color: rgba(99,102,241,0.5);
     color: #fff;
-    box-shadow: 0 4px 16px rgba(233,69,96,0.2);
+    box-shadow: 0 4px 16px rgba(99,102,241,0.2);
     transform: translateY(-1px);
   }
 }

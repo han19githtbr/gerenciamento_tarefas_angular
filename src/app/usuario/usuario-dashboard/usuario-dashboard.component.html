@@ -4,7 +4,7 @@
   <header class="topbar">
     <div class="topbar-brand">
       <svg viewBox="0 0 32 32" fill="none">
-        <rect width="32" height="32" rx="8" fill="#00b4d8"/>
+        <rect width="32" height="32" rx="8" fill="#6366f1"/>
         <path d="M16 5L27 11V21L16 27L5 21V11L16 5Z" fill="rgba(255,255,255,0.2)"/>
         <circle cx="16" cy="16" r="4" fill="white"/>
       </svg>
@@ -14,16 +14,16 @@
     <div class="topbar-right">
       <!-- PWA: instalar app e ativar alertas no celular -->
       <button *ngIf="pwa.podeInstalar$ | async" type="button" class="btn-pwa" (click)="pwa.instalar()">
-        📲 Instalar app
+        <i class="fas fa-download" aria-hidden="true"></i> Instalar app
       </button>
       <button *ngIf="(pwa.estadoPush$ | async) === 'inativo'" type="button" class="btn-pwa"
               (click)="ativarAlertas()" title="Receba um aviso quando faltar 1 dia para uma tarefa vencer">
-        🔔 Ativar alertas
+        <i class="fas fa-bell" aria-hidden="true"></i> Ativar alertas
       </button>
       <!-- Notificações -->
       <div class="notif-bell" *ngIf="notificacoes.length > 0" aria-label="Notificações pendentes" aria-live="polite">
         <span class="notif-count">{{ notificacoes.length }}</span>
-        <span aria-hidden="true">🔔</span>
+        <span aria-hidden="true"><i class="fas fa-bell" aria-hidden="true"></i></span>
       </div>
       <div class="user-chip">
         <span class="user-avatar">{{ userEmail[0]?.toUpperCase() }}</span>
@@ -41,7 +41,7 @@
 
       <!-- Notificação de prazo vencido: mostra as opções A e B -->
       <ng-container *ngIf="n.tipo === 'PRAZO_VENCIDO'; else notifSimples">
-        <span class="notif-icon">🚨</span>
+        <span class="notif-icon"><i class="fas fa-exclamation-circle" aria-hidden="true"></i></span>
         <div class="notif-vencimento-body">
           <span class="notif-text">{{ n.mensagem }}</span>
           <div class="notif-opcoes">
@@ -66,9 +66,9 @@
 
       <!-- Notificação genérica (prazo prorrogado, tarefa encerrada etc.) -->
       <ng-template #notifSimples>
-        <span class="notif-icon">⏰</span>
+        <span class="notif-icon"><i class="fas fa-clock" aria-hidden="true"></i></span>
         <span class="notif-text">{{ n.mensagem }}</span>
-        <button class="notif-close" (click)="dispensarNotificacao(n)">✕</button>
+        <button class="notif-close" (click)="dispensarNotificacao(n)"><i class="fas fa-times" aria-hidden="true"></i></button>
       </ng-template>
 
     </div>
@@ -79,7 +79,7 @@
 
     <!-- Welcome -->
     <div class="welcome-section">
-      <h1>Olá, <span>{{ userEmail.split('@')[0] }}</span> 👋</h1>
+      <h1>Olá, <span>{{ userEmail.split('@')[0] }}</span></h1>
       <p>Aqui estão suas tarefas alocadas</p>
     </div>
 
@@ -111,7 +111,7 @@
 
     <!-- Empty -->
     <div *ngIf="!isLoading && minhasTarefas.length === 0" class="empty-state">
-      <div class="empty-icon">📭</div>
+      <div class="empty-icon"><i class="fas fa-inbox" aria-hidden="true"></i></div>
       <h3>Nenhuma tarefa alocada</h3>
       <p>Você ainda não possui tarefas atribuídas.</p>
     </div>
@@ -121,6 +121,7 @@
       <div class="task-card" *ngFor="let tarefa of minhasTarefas; trackBy: trackById"
            [class.task-concluida]="tarefa.finalizado"
            [class.task-andamento]="tarefa.emAndamento && !tarefa.finalizado"
+           [class.task-vencida]="tarefa.vencida && !tarefa.finalizado"
            [class.task-prazo-proximo]="isPrazoProximo(tarefa.prazo) && !tarefa.finalizado">
 
         <!-- Task Header -->
@@ -140,11 +141,11 @@
 
           <div class="task-meta">
             <span class="meta-item" [class.prazo-urgente]="isPrazoProximo(tarefa.prazo) && !tarefa.finalizado">
-              📅 Prazo: {{ tarefa.prazo | date:'dd/MM/yyyy' }}
+              <i class="fas fa-calendar-alt" aria-hidden="true"></i> Prazo: {{ tarefa.prazo | date:'dd/MM/yyyy' }}
               <span *ngIf="isPrazoProximo(tarefa.prazo) && !tarefa.finalizado" class="urgente-tag">Urgente!</span>
             </span>
             <span class="meta-item" *ngIf="tarefa.duracao">
-              ⏱ {{ tarefa.duracao }}h estimadas
+              <i class="fas fa-stopwatch" aria-hidden="true"></i> {{ tarefa.duracao }}h estimadas
             </span>
           </div>
 
@@ -153,29 +154,29 @@
             <button class="btn-iniciar"
                     *ngIf="!tarefa.emAndamento && !tarefa.finalizado"
                     (click)="iniciarTarefa(tarefa.id)">
-              ▶ Iniciar Tarefa
+              <i class="fas fa-play" aria-hidden="true"></i> Iniciar Tarefa
             </button>
             <button class="btn-concluir"
                     *ngIf="tarefa.emAndamento && !tarefa.finalizado && !tarefa.aguardandoConclusao"
                     (click)="enviarNotificacaoConclusao(tarefa.id)">
-              ✅ Informar Conclusão Tarefa
+              <i class="fas fa-check-circle" aria-hidden="true"></i> Informar Conclusão Tarefa
             </button>
             <div class="status-pill aguardando-pill"
                 *ngIf="tarefa.aguardandoConclusao && !tarefa.finalizado">
-              ⏳ Aguardando Aprovação do Admin
+              <i class="fas fa-hourglass-half" aria-hidden="true"></i> Aguardando Aprovação do Admin
             </div>
             <div class="status-pill andamento-pill" *ngIf="tarefa.emAndamento && !tarefa.finalizado && !tarefa.vencida">
               <span class="pulse-dot"></span> Em Andamento
             </div>
             <div class="status-pill vencida-pill" *ngIf="tarefa.vencida && !tarefa.finalizado">
-              ⚠️ Prazo Vencido
+              <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Prazo Vencido
             </div>
             <div class="status-pill concluida-pill" *ngIf="tarefa.finalizado">
-              ✅ Tarefa Concluída
+              <i class="fas fa-check-circle" aria-hidden="true"></i> Tarefa Concluída
             </div>
 
             <button class="btn-msg-toggle" (click)="toggleMensagens(tarefa.id)">
-              💬 Mensagens
+              <i class="fas fa-comment-dots" aria-hidden="true"></i> Mensagens
               <span class="msg-count" *ngIf="tarefa.mensagens?.length > 0">
                 {{ tarefa.mensagens.length }}
               </span>
@@ -185,7 +186,7 @@
 
         <!-- Messages Section -->
         <!--<div class="mensagens-section" *ngIf="tarefasExpandidas[tarefa.id]">
-          <div class="mensagens-header">💬 Dúvidas e Mensagens</div>
+          <div class="mensagens-header"><i class="fas fa-comment-dots" aria-hidden="true"></i> Dúvidas e Mensagens</div>
 
           <div class="mensagens-lista" *ngIf="tarefa.mensagens?.length > 0">
             <div class="mensagem-item" *ngFor="let msg of tarefa.mensagens"
@@ -196,12 +197,12 @@
                   <button class="btn-msg-mini btn-ocultar-mini"
                           (click)="toggleOcultarMensagem(msg.id)"
                           [title]="mensagensOcultas.has(msg.id) ? 'Mostrar' : 'Ocultar'">
-                    {{ mensagensOcultas.has(msg.id) ? '👁' : '🙈' }}
+                    <i class="fas" [ngClass]="mensagensOcultas.has(msg.id) ? 'fa-eye' : 'fa-eye-slash'" aria-hidden="true"></i>
                   </button>
                   <button class="btn-msg-mini btn-excluir-mini"
                           (click)="excluirMensagemUsuario(tarefa.id, msg.id)"
                           title="Excluir mensagem">
-                    🗑
+                    <i class="fas fa-trash-alt" aria-hidden="true"></i>
                   </button>
                 </div>
               </div>
@@ -215,7 +216,7 @@
                   <span class="msg-time">{{ formatarDataMensagem(msg.dataResposta) }}</span>
                 </div>
                 <div class="msg-aguardando" *ngIf="!msg.respondida">
-                  <span>⏳ Aguardando resposta do administrador...</span>
+                  <span><i class="fas fa-hourglass-half" aria-hidden="true"></i> Aguardando resposta do administrador...</span>
                 </div>
               </ng-container>
 
@@ -270,7 +271,7 @@
                           type="button"
                           aria-label="Excluir mensagem"
                           title="Excluir mensagem">
-                    <i class="fa fa-trash"></i>
+                    <i class="fa fa-trash-alt"></i>
                   </button>
                 </div>
               </div>
