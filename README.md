@@ -177,10 +177,61 @@ npx ng serve
 
 ## PWA e alertas de vencimento (Android)
 
-O app é um PWA instalável (`src/manifest.webmanifest`, `src/sw.js`, ícones em `src/assets/icons`).
+O app é um **PWA instalável** e recebe **alertas push** quando falta 1 dia para uma tarefa vencer (texto gerado por IA no back-end), inclusive com o app fechado.
 
-- **Instalar:** abra o site no Chrome do Android (HTTPS) → botão **📲 Instalar app** no portal do colaborador (ou menu ⋮ → *Instalar app*).
-- **Alertas:** no portal, toque em **🔔 Ativar alertas** e permita as notificações. Quando faltar 1 dia para uma tarefa vencer, o back-end gera o aviso com IA e envia por Web Push, mesmo com o app fechado.
-- **Número no ícone:** o service worker usa a Badging API (`navigator.setAppBadge`) com o total de notificações não lidas. No Android o launcher decide como exibir (ponto ou número; cada lembrete também fica como notificação separada na bandeja).
-- O service worker só é registrado no build de produção. Se atualizar o `sw.js`, altere `VERSION` para limpar o cache antigo.
-- Requer as variáveis `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` no `ms-notificacao` (veja o README do back-end).
+### Arquivos
+
+| Arquivo | Função |
+|---|---|
+| `src/manifest.webmanifest` | Nome, cores, `start_url` (`/usuario/dashboard`), `display: standalone` e ícones |
+| `src/assets/icons/` | Ícones `any` (192/512), `maskable` (512), `apple-touch-icon` e `badge-96` (monocromático, usado na barra de status) |
+| `src/sw.js` | Service worker: cache offline básico, `push`, `notificationclick` e contador do ícone (Badging API) |
+| `src/app/services/pwa.service.ts` | Registro do SW, prompt de instalação, inscrição push no back-end e `atualizarBadge()` |
+| `src/index.html` | `<link rel="manifest">`, `theme-color`, `apple-touch-icon` |
+| `angular.json` | `manifest.webmanifest` e `sw.js` entram em `assets` (saem na raiz do build) |
+| `vercel.json` / `netlify.toml` | `sw.js` sem cache (`no-cache`) e MIME correto do manifest |
+
+### Como funciona
+
+1. `AppComponent` chama `PwaService.init()`; em **produção** o SW é registrado em `/sw.js` (em `ng serve` ele não é registrado, para não atrapalhar o live reload).
+2. No portal do colaborador (`/usuario/dashboard`) aparecem os botões **📲 Instalar app** (quando o Chrome permite instalar) e **🔔 Ativar alertas** (enquanto a permissão ainda não foi concedida).
+3. Ao ativar, o app busca a chave VAPID (`GET /notificacoes/push/public-key`), cria a inscrição no navegador e envia ao back-end (`POST /notificacoes/push/subscribe`). A cada abertura do dashboard a inscrição é sincronizada com o usuário logado.
+4. Quando o back-end envia um push, o `sw.js`:
+   - atualiza o número do ícone com o total de não lidas (`navigator.setAppBadge`);
+   - mostra a notificação (uma por lembrete, com `tag` única) se o app **não** estiver visível; se estiver aberto, apenas avisa o dashboard, que recarrega a lista;
+   - ao tocar na notificação, abre/foca o app em `/usuario/dashboard`.
+5. O dashboard mantém o contador do ícone sincronizado com as notificações pendentes (inclusive ao dispensar ou responder uma) e o **logout** remove o aparelho do usuário no servidor e zera o contador.
+
+### Instalar e ativar no Android
+
+1. Abra o site no **Chrome** (HTTPS) e faça login em `/usuario/login`.
+2. Toque em **📲 Instalar app** (ou menu ⋮ → *Instalar app*).
+3. Abra o app instalado, toque em **🔔 Ativar alertas** e permita as notificações.
+
+> **Número no ícone:** o app só informa o contador; quem decide como exibir é o launcher do Android (ponto ou número). Como cada lembrete também fica como notificação separada, launchers que contam notificações ativas mostram o total. No iOS o push só funciona com o PWA adicionado à tela de início.
+
+### Requisitos do back-end
+
+Os endpoints `/notificacoes/push/*` e as chaves `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` no `ms-notificacao` (veja o README do back-end). Sem as chaves, o front detecta `enabled: false` e simplesmente não ativa o push.
+
+### Testar localmente
+
+```bash
+# o SW só é registrado em produção; o PWA exige HTTPS ou localhost
+NODE_OPTIONS=--openssl-legacy-provider npm run build:dev
+npx http-server dist/gerenciamento-tarefas-angular -p 4300 -c-1 --proxy http://localhost:4300?
+```
+
+O build de produção usa `environment.prod.ts` (API no Render): a origem `http://localhost:4300` precisa estar em `CORS_ALLOWED_ORIGINS` do gateway, ou aponte `apiUrl` para um back-end local.
+
+No Chrome (desktop): DevTools → **Application** → *Manifest* (instalabilidade), *Service Workers* (status e botão *Push* para simular) e *Storage → Clear site data* para recomeçar do zero.
+
+### Solução de problemas (PWA)
+
+| Sintoma | Causa provável | O que fazer |
+|---|---|---|
+| Não aparece "Instalar app" | Não está em HTTPS, já está instalado, ou o SW/manifest não carregou | DevTools → Application → Manifest; conferir se `/sw.js` e `/manifest.webmanifest` respondem `200` (não `index.html`) |
+| Mudei o `sw.js` e o celular continua com a versão antiga | Cache do SW anterior | Alterar `VERSION` em `src/sw.js`, publicar e reabrir o app (o SW novo assume com `skipWaiting`) |
+| "Ativar alertas" não aparece | Permissão já concedida/negada, ou navegador sem Push | Se estiver bloqueado, liberar nas configurações do site (Chrome → Configurações do site → Notificações) |
+| Permissão concedida, mas não chega push | Back-end sem chaves VAPID ou aparelho não inscrito | `GET /notificacoes/push/public-key` deve retornar `enabled: true`; tocar em "Ativar alertas" de novo |
+| Chega notificação, mas sem número no ícone | Launcher não exibe contador (só ponto) | Limitação do Android/launcher, não do app |
