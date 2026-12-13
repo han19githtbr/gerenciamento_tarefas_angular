@@ -1,0 +1,19 @@
+{
+  "name": "TaskFlow Portal — Gerenciamento de Tarefas",
+  "short_name": "TaskFlow",
+  "description": "Gerencie tarefas, prazos e equipes e receba alertas quando faltar 1 dia para o vencimento.",
+  "lang": "pt-BR",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#00b4d8",
+  "categories": ["productivity", "business"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

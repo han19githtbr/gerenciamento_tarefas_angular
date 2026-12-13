@@ -26,10 +26,37 @@
     </div>
   </header>
 
+  <!-- Alertas de prazo (PWA / push) -->
+  <div class="alertas-banner" *ngIf="alertasEstado !== 'indisponivel'" [ngClass]="'alertas-' + alertasEstado" aria-live="polite">
+    <span class="alertas-icon" aria-hidden="true">🔔</span>
+    <div class="alertas-texto" [ngSwitch]="alertasEstado">
+      <ng-container *ngSwitchCase="'disponivel'">
+        <strong>Receba alertas de prazo neste aparelho</strong>
+        <span>Avisamos, com a ajuda da IA, quando faltar 1 dia para uma tarefa vencer.</span>
+      </ng-container>
+      <ng-container *ngSwitchCase="'ativo'">
+        <strong>Alertas de prazo ativos neste aparelho</strong>
+        <span>Você receberá um aviso 1 dia antes do vencimento de cada tarefa.</span>
+      </ng-container>
+      <ng-container *ngSwitchCase="'bloqueado'">
+        <strong>Notificações bloqueadas</strong>
+        <span>Libere as notificações deste site nas configurações do navegador ou do app para receber os alertas.</span>
+      </ng-container>
+      <span class="alertas-msg" *ngIf="msgAlertas">{{ msgAlertas }}</span>
+    </div>
+    <button class="alertas-btn" *ngIf="alertasEstado === 'disponivel'" (click)="ativarAlertas()" [disabled]="ativandoAlertas">
+      {{ ativandoAlertas ? 'Ativando…' : 'Ativar alertas' }}
+    </button>
+    <button class="alertas-btn alertas-btn-sec" *ngIf="alertasEstado === 'ativo'" (click)="testarAlertas()">
+      Enviar teste
+    </button>
+  </div>
+
   <!-- Notification Banner -->
   <div class="notif-banners" *ngIf="notificacoes.length > 0" aria-live="polite">
     <div class="notif-item" *ngFor="let n of notificacoes; trackBy: trackById"
-        [class.notif-vencimento]="n.tipo === 'PRAZO_VENCIDO'">
+        [class.notif-vencimento]="n.tipo === 'PRAZO_VENCIDO'"
+        [class.notif-lembrete]="n.tipo === 'LEMBRETE_PRAZO'">
 
       <!-- Notificação de prazo vencido: mostra as opções A e B -->
       <ng-container *ngIf="n.tipo === 'PRAZO_VENCIDO'; else notifSimples">
@@ -60,6 +87,7 @@
       <ng-template #notifSimples>
         <span class="notif-icon">⏰</span>
         <span class="notif-text">{{ n.mensagem }}</span>
+        <span class="notif-ia-tag" *ngIf="n.tipo === 'LEMBRETE_PRAZO'" title="Alerta redigido pela IA">IA</span>
         <button class="notif-close" (click)="dispensarNotificacao(n)">✕</button>
       </ng-template>
 

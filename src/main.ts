@@ -9,4 +9,11 @@ if (environment.production) {
 }
 
 platformBrowserDynamic().bootstrapModule(AppModule)
+  .then(() => {
+    // PWA: o service worker habilita instalação, modo offline e alertas push.
+    if (environment.production && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(err =>
+        console.error('Falha ao registrar o service worker', err));
+    }
+  })
   .catch(err => console.error(err));

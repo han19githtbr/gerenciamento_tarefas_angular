@@ -4,6 +4,7 @@ import { Subject, timer } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { AuthService } from '../../services/auth.service';
 import { UsuarioService } from '../../services/usuario.service';
+import { PwaService, TIPO_LEMBRETE_PRAZO } from '../../services/pwa.service';
 
 @Component({
   selector: 'app-usuario-dashboard',
@@ -21,6 +22,9 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
   tarefasExpandidas: { [tarefaId: number]: boolean } = {};
   respostasVencimento: { [notifId: number]: string } = {};
   isLoading = true;
+  alertasEstado: 'indisponivel' | 'disponivel' | 'ativo' | 'bloqueado' = 'indisponivel';
+  ativandoAlertas = false;
+  msgAlertas = '';
   private readonly destroy$ = new Subject<void>();
 
   // Stats
@@ -32,6 +36,7 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
   constructor(
     private auth: AuthService,
     private usuarioService: UsuarioService,
+    private pwa: PwaService,
     private router: Router
   ) {}
 
@@ -39,6 +44,10 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
     this.userEmail = this.auth.getUserEmail();
     this.carregarMinhasTarefas();
     this.iniciarPollingNotificacoes();
+    this.avaliarEstadoAlertas();
+    this.pwa.atualizarNotificacoes$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(() => this.verificarNotificacoes());
   }
 
   carregarMinhasTarefas(): void {
@@ -173,8 +182,59 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
     this.usuarioService.getNotificacoes().subscribe({
       next: (notifs: any[]) => {
         this.notificacoes = notifs || [];
+        this.sincronizarBadge();
       },
       error: () => {}
+    });
+  }
+
+  /** Número vermelho no ícone do app = lembretes de prazo (D-1) ainda não lidos. */
+  private sincronizarBadge(): void {
+    const lembretes = this.notificacoes.filter(n => n.tipo === TIPO_LEMBRETE_PRAZO);
+    this.pwa.atualizarBadge(lembretes.length);
+    this.pwa.fecharNotificacoesObsoletas(lembretes.map(n => 'lembrete-' + n.tarefaId));
+  }
+
+  private avaliarEstadoAlertas(): void {
+    if (!this.pwa.suportaPush) {
+      this.alertasEstado = 'indisponivel';
+    } else if (this.pwa.permissao === 'granted') {
+      this.alertasEstado = 'ativo';
+      this.pwa.sincronizarInscricao();
+    } else if (this.pwa.permissao === 'denied') {
+      this.alertasEstado = 'bloqueado';
+    } else {
+      this.alertasEstado = 'disponivel';
+    }
+  }
+
+  async ativarAlertas(): Promise<void> {
+    this.ativandoAlertas = true;
+    this.msgAlertas = '';
+    const resultado = await this.pwa.ativarAlertas();
+    this.ativandoAlertas = false;
+    if (resultado === 'ok') {
+      this.alertasEstado = 'ativo';
+      this.msgAlertas = 'Alertas ativados neste aparelho.';
+    } else if (resultado === 'negado') {
+      this.alertasEstado = this.pwa.permissao === 'denied' ? 'bloqueado' : 'disponivel';
+      this.msgAlertas = 'Permissão não concedida.';
+    } else if (resultado === 'indisponivel') {
+      this.msgAlertas = 'Os alertas ainda não estão disponíveis no servidor. Tente mais tarde.';
+    } else {
+      this.msgAlertas = 'Não foi possível ativar os alertas. Tente novamente.';
+    }
+  }
+
+  testarAlertas(): void {
+    this.msgAlertas = '';
+    this.pwa.enviarTeste().subscribe({
+      next: (r) => {
+        this.msgAlertas = r.enviados > 0
+          ? 'Alerta de teste enviado. Ele deve aparecer em instantes.'
+          : 'Nenhum aparelho recebeu o teste. Desative e ative os alertas novamente.';
+      },
+      error: () => { this.msgAlertas = 'Não foi possível enviar o teste agora.'; }
     });
   }
 
@@ -182,6 +242,7 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
     this.usuarioService.marcarNotificacaoLida(notif.id).subscribe({
       next: () => {
         this.notificacoes = this.notificacoes.filter(n => n.id !== notif.id);
+        this.sincronizarBadge();
       },
       error: () => {}
     });
@@ -223,7 +284,9 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
   }
 
   logout(): void {
-    this.auth.logoutUser();
+    // Remove a inscrição push antes de sair para que outro usuário deste aparelho não receba estes alertas.
+    this.pwa.atualizarBadge(0);
+    this.pwa.desativarAlertas().then(() => this.auth.logoutUser(), () => this.auth.logoutUser());
   }
 
   trackById(index: number, item: any): any {

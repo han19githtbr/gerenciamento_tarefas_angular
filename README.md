@@ -54,6 +54,17 @@ NODE_OPTIONS=--openssl-legacy-provider npx ng test --watch=false --browsers=Chro
 - Ao subir o back-end localmente com Docker Compose, o gateway fica em `http://localhost:8080`: ajuste o `apiUrl` de `environment.ts` para essa URL (ou defina `PORT=8090` no `ms-gateway`).
 - O `departamento.service.ts` registra no console `API URL em produção` e `Controller URL`, o que permite conferir rapidamente para qual servidor o front está apontando.
 
+## PWA e alertas de prazo (Android)
+
+O app é um **PWA instalável**: `src/manifest.webmanifest` (nome, cores e ícones em `src/assets/icons/`), `src/sw.js` (service worker) e o registro em `src/main.ts` (somente no build de produção).
+
+- **Instalar no Android:** abra o site no Chrome e use *Instalar app* (ou *Adicionar à tela inicial*). Se você já tinha um atalho criado antes desta versão, remova-o e instale de novo: sem manifesto e service worker o Chrome só cria um atalho comum, não um app.
+- **Offline:** o shell da aplicação fica em cache; as chamadas à API nunca são cacheadas.
+- **Alertas de prazo:** no dashboard do usuário, toque em **Ativar alertas** e permita as notificações. Quando falta 1 dia para uma tarefa vencer, o servidor envia um push com o texto redigido pela IA; o botão **Enviar teste** valida o aparelho. No logout a inscrição do aparelho é removida.
+- **Número no ícone:** o app chama a Badging API (`navigator.setAppBadge`) com a quantidade de lembretes não lidos (`LEMBRETE_PRAZO`), tanto ao receber o push (no service worker) quanto ao abrir o dashboard. No Android, quem decide como exibir o contador é o launcher do aparelho: muitos mostram o número de notificações ativas do app (cada lembrete é uma notificação própria, que fica na bandeja até ser aberta), outros mostram apenas um ponto.
+- **Requisitos:** HTTPS, notificações permitidas e as chaves VAPID configuradas no `ms-notificacao` (veja o README do back-end).
+- **Importante:** o `sw.js` e o manifesto são servidos sem cache agressivo (`vercel.json` e `netlify.toml`). Para publicar uma nova versão do cache, altere `VERSION` em `src/sw.js`.
+
 ## Deploy (Vercel)
 
 O deploy contínuo é configurado em `vercel.json`: `buildCommand` = `npm run build:dev` (`ng build --configuration=production --optimization=false`), saída em `dist/gerenciamento-tarefas-angular` e *rewrite* de todas as rotas para `index.html` (SPA). O branch padrão do repositório é `master`.
