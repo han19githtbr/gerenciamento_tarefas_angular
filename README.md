@@ -42,6 +42,33 @@ NODE_OPTIONS=--openssl-legacy-provider npx ng test --watch=false --browsers=Chro
   - `.github/workflows/ci.yml`: pipeline GitHub Actions executando `npm ci --legacy-peer-deps`, build de produção (`npm run build` com `NODE_OPTIONS=--openssl-legacy-provider`) e testes unitários em `ChromeHeadless`.
   - Testes unitários (`src/app/interceptors/error.interceptor.spec.ts`, `src/app/services/ia.service.spec.ts`, `src/app/shared/validators/custom-validators.spec.ts`).
 
+## Design System e Redesign de UI/UX
+
+Identidade visual única, definida em `src/styles.css` por tokens (CSS variables), com tema escuro (padrão) e claro (`[data-theme="light"]`, alternado pelo `ThemeService`).
+
+- **Tokens:** superfícies (`--bg-*`), texto (`--text-primary/secondary/muted`, contraste AA), marca (`--primary`, `--brand-gradient` índigo → violeta), semânticas (`--success`, `--amber`, `--danger`, `--info`), forma/sombra (`--radius-*`, `--shadow-*`) e interação (`--focus-ring`, `--ease`). Novos estilos devem usar tokens em vez de cores fixas.
+- **Tipografia:** DM Sans (UI) e Space Mono (números), carregadas em `index.html` com `preconnect`.
+- **Ícones:** padronizados em Font Awesome 5 (`<i class="fas fa-..." aria-hidden="true">`). Emojis foram removidos dos templates e a folha do Font Awesome 4.7 foi retirada.
+- **Acessibilidade:** `:focus-visible` global, `prefers-reduced-motion`, alvos de toque maiores em dispositivos touch e classe utilitária `.sr-only`.
+- **Material / Toastr / CDK:** diálogos, selects, snackbar (centralizada), toasts e drag & drop temados via tokens.
+
+### Principais correções de UI
+
+- Sidebar do painel admin deixou de ser ocultada por regra global (`.sidebar { display: none !important }`).
+- Texto padrão, diálogos e inputs tinham cinza escuro sobre fundo escuro; agora usam os tokens de texto.
+- Tarefas **vencidas** passaram a ter estilo visual (borda, selo e aviso) no painel do colaborador e no admin (`badge-vencida`).
+- Painel do colaborador e logins alinhados à paleta única (antes ciano/coral).
+
+### Novidades no painel admin
+
+- Visão Geral com painel **Próximos prazos** (até 5 tarefas não concluídas, ordenadas por prazo; atrasadas em destaque).
+- No mobile (≤ 768px), a navegação vira uma **barra inferior** fixa.
+
+### Pendências conhecidas
+
+- Revisão visual do tema claro na home, no login admin e no painel do colaborador, e dos modais de edição e abas Pessoas/Departamentos/Mensagens.
+- Botão "Voltar" do login do colaborador ainda usa borda ciano.
+
 ## Configuração de ambientes e API
 
 | Arquivo | Uso | `apiUrl` |
