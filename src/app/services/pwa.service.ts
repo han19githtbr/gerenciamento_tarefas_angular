@@ -53,10 +53,11 @@ export class PwaService {
 
     // Só registra em produção: em `ng serve` o SW atrapalharia o live reload.
     if (environment.production) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(err =>
-          console.error('[PWA] Falha ao registrar o service worker:', err));
-      });
+      const registrar = () => navigator.serviceWorker.register('/sw.js').catch(err =>
+        console.error('[PWA] Falha ao registrar o service worker:', err));
+      // O Angular pode iniciar depois do evento 'load': nesse caso registra na hora
+      if (document.readyState === 'complete') { registrar(); }
+      else { window.addEventListener('load', registrar); }
     }
   }
 
