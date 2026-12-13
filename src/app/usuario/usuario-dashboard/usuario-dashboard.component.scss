@@ -904,3 +904,20 @@ $ia-glow:       rgba(124, 58, 237, 0.18);
     &:hover { color: var(--text-primary); }
   }
 }
+
+// Mobile: etiquetas lado a lado e botões em uma única linha
+@media (max-width: 768px) {
+  .task-card .task-header { display: grid; grid-template-columns: auto auto 1fr; align-items: center; justify-items: start; gap: 8px; }
+  .task-card .task-title-wrap { display: contents; }
+  .task-card .task-title-wrap h3 { grid-column: 1 / -1; margin: 0; }
+  .task-card .task-title-wrap .task-dept,
+  .task-card .task-header .status-badge { margin: 0; white-space: nowrap; }
+  .task-card .task-actions { display: flex; flex-direction: row; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+  .task-card .task-actions .status-pill { order: -1; flex: 1 1 100%; justify-content: center; margin: 0; }
+  .task-card .task-actions button { flex: 1 1 0; width: auto; min-width: max-content; justify-content: center; white-space: nowrap; margin: 0; }
+}
+
+@media (max-width: 360px) {
+  .task-card .task-actions { gap: 6px; }
+  .task-card .task-actions button { padding-left: 8px; padding-right: 8px; font-size: .74rem; }
+}

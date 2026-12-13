@@ -1527,3 +1527,84 @@ body {
   }
 
 }
+
+/* ── MOBILE: tabelas viram cartões e cabeçalhos ficam em uma linha ── */
+@media (max-width: 768px) {
+  .app-shell .main-content { padding: 16px 12px; gap: 16px; }
+
+  /* indicadores em 2 x 2 */
+  .app-shell .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .app-shell .stats-row .stat-card { padding: 12px; gap: 10px; }
+  .app-shell .stats-row .stat-card__icon { flex: 0 0 36px; width: 36px; height: 36px; }
+  .app-shell .stats-row .stat-card__label { font-size: .62rem; letter-spacing: .02em; }
+
+  .app-shell .section-header { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .app-shell .section-header__left { flex: 1 1 auto; min-width: 0; gap: 10px; }
+  .app-shell .section-header__icon, .app-shell .section-header__subtitle { display: none; }
+  .app-shell .section-header__title { font-size: 1rem; }
+  .app-shell .section-header .btn-primary { flex: 0 0 auto; width: auto; white-space: nowrap; padding: 8px 12px; font-size: .8rem; }
+  .app-shell .alloc-section .section-header__title { white-space: normal; }
+
+  .app-shell .data-table-wrapper { overflow: visible; }
+  .app-shell table.m-cards, .app-shell table.m-cards tbody { display: block; width: 100%; min-width: 0; }
+  .app-shell table.m-cards thead { display: none; }
+  .app-shell table.m-cards tbody { padding: 10px; }
+  .app-shell table.m-cards tr { display: grid; align-items: center; gap: 10px; margin-bottom: 10px; padding: 12px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; }
+  .app-shell table.m-cards tr:last-child { margin-bottom: 0; }
+  .app-shell table.m-cards td { display: block; width: auto; min-width: 0; max-width: none; padding: 0; border: 0; text-align: left; white-space: normal; }
+  .app-shell table.m-cards td.empty-state { grid-column: 1 / -1; text-align: center; padding: 16px 0; }
+  .app-shell table.m-cards td.col-actions { justify-self: end; }
+  .app-shell table.m-cards .action-btns, .app-shell table.m-cards .order-btns { display: flex; flex-wrap: nowrap; gap: 6px; }
+  .app-shell table.m-cards .btn-action { opacity: 1; }
+  .app-shell .badge-dept, .app-shell .date-chip, .app-shell .status-badge,
+  .app-shell .badge-vencida, .app-shell .badge-completed { white-space: nowrap; }
+
+  /* Pessoas: nome | ações  ·  departamento | ordem */
+  .app-shell .m-pessoas tr { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome acoes" "dept ordem"; }
+  .app-shell .m-pessoas td.col-index { display: none; }
+  .app-shell .m-pessoas td:nth-child(2) { grid-area: nome; font-weight: 600; }
+  .app-shell .m-pessoas td:nth-child(3) { grid-area: dept; }
+  .app-shell .m-pessoas td.col-order { grid-area: ordem; justify-self: end; }
+  .app-shell .m-pessoas td.col-actions { grid-area: acoes; }
+
+  /* Departamentos: uma linha só */
+  .app-shell .m-depts tr { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .app-shell .m-depts td.col-index { display: none; }
+  .app-shell .m-depts .dept-name { font-size: .85rem; }
+
+  /* Tarefas: título · etiquetas · descrição · rodapé */
+  .app-shell .m-tarefas tr { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "titulo titulo titulo" "dept dept prazo" "desc desc desc" "ordem . acoes"; }
+  .app-shell .m-tarefas td.col-index { display: none; }
+  .app-shell .m-tarefas td.cell-title { grid-area: titulo; font-size: .92rem; }
+  .app-shell .m-tarefas td:nth-child(2) { grid-area: dept; }
+  .app-shell .m-tarefas td:nth-child(5) { grid-area: prazo; justify-self: end; }
+  .app-shell .m-tarefas td.cell-desc { grid-area: desc; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-muted); font-size: .8rem; }
+  .app-shell .m-tarefas td.col-order { grid-area: ordem; border-top: 0; }
+  .app-shell .m-tarefas td.col-actions { grid-area: acoes; }
+
+  /* Alocações: título · departamento e prazo · pessoas · status e ação */
+  .app-shell .m-aloc tr { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "titulo titulo" "dept prazo" "pessoas pessoas" "status acoes"; }
+  .app-shell .m-aloc td.cell-title { grid-area: titulo; font-size: .92rem; }
+  .app-shell .m-aloc td:nth-child(2) { grid-area: dept; }
+  .app-shell .m-aloc td:nth-child(3) { grid-area: pessoas; }
+  .app-shell .m-aloc td:nth-child(4) { grid-area: prazo; justify-self: end; }
+  .app-shell .m-aloc td:nth-child(5) { grid-area: status; }
+  .app-shell .m-aloc td.col-actions { grid-area: acoes; }
+  .app-shell .pessoas-alocadas-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .app-shell .pessoa-chip { max-width: 100%; }
+  .app-shell .pessoa-chip span { max-width: none; overflow: visible; text-overflow: clip; white-space: nowrap; }
+}
+
+@media (max-width: 360px) {
+  .app-shell .section-header { padding-left: 10px; padding-right: 10px; gap: 6px; }
+  .app-shell .section-header__title { font-size: .9rem; }
+  .app-shell .section-header .btn-primary { padding: 7px 8px; font-size: .72rem; gap: 4px; }
+}
+
+@media (max-width: 768px) {
+  /* a altura fixa de 300px do desktop cortava os cartões */
+  .app-shell .data-table-wrapper { max-height: none; }
+  .app-shell .alloc-form__connector { display: none; }
+  .app-shell .alloc-form__fields { gap: 0; }
+  .app-shell .alloc-field { width: 100%; }
+}
