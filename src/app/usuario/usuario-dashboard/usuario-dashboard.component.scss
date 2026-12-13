@@ -862,3 +862,18 @@ $ia-glow:       rgba(124, 58, 237, 0.18);
 
   .no-msgs { color: #9ca3af; }
 }
+
+
+.btn-pwa {
+  border: 1px solid $accent;
+  background: transparent;
+  color: $accent;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover { background: rgba(0, 180, 216, 0.12); }
+}
