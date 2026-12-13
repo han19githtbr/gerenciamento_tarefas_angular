@@ -396,3 +396,9 @@ h1 {
     &:focus { border-color: var(--blue) !important; }
   }
 }
+
+// Mobile: "Voltar" e "Área Admin" na mesma linha, como no desktop
+@media (max-width: 480px) {
+  .login-footer-nav { flex-direction: row; }
+  .nav-pill { flex: 1 1 0; width: auto; white-space: nowrap; }
+}

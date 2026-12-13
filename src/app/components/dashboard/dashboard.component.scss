@@ -1527,3 +1527,53 @@ body {
   }
 
 }
+
+/* ── MOBILE: tabelas viram cartões e cabeçalhos ficam em uma linha ── */
+@media (max-width: 768px) {
+  .app-shell .section-header { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .app-shell .section-header__left { flex: 1 1 auto; min-width: 0; gap: 10px; }
+  .app-shell .section-header__icon, .app-shell .section-header__subtitle { display: none; }
+  .app-shell .section-header .btn-primary { flex: 0 0 auto; width: auto; white-space: nowrap; }
+
+  .app-shell .data-table-wrapper { overflow: visible; }
+  .app-shell table.m-cards, .app-shell table.m-cards tbody { display: block; width: 100%; min-width: 0; }
+  .app-shell table.m-cards thead { display: none; }
+  .app-shell table.m-cards tr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 14px 12px; border-bottom: 1px solid var(--border); }
+  .app-shell table.m-cards td { display: block; width: auto; min-width: 0; padding: 0; border: 0; text-align: left; }
+  .app-shell table.m-cards td.empty-state { flex: 1 1 100%; text-align: center; padding: 20px 0; }
+
+  .app-shell .m-pessoas td:nth-child(2), .app-shell .m-depts td:nth-child(2) { flex: 1 1 0; }
+  .app-shell .m-pessoas td:nth-child(3) { flex: 1 1 100%; order: 1; }
+  .app-shell .m-pessoas td.col-order, .app-shell .m-pessoas td.col-actions { order: 2; }
+  .app-shell .m-pessoas td.col-actions, .app-shell .m-tarefas td.col-actions { margin-left: auto; }
+
+  .app-shell .m-tarefas td.cell-title { order: 1; flex: 1 1 0; }
+  .app-shell .m-tarefas td:nth-child(2) { order: 2; flex: 1 1 100%; }
+  .app-shell .m-tarefas td.cell-desc { order: 3; flex: 1 1 100%; max-width: none; white-space: normal; }
+  .app-shell .m-tarefas td:nth-child(5) { order: 4; flex: 1 1 100%; }
+  .app-shell .m-tarefas td.col-order { order: 5; }
+  .app-shell .m-tarefas td.col-actions { order: 6; }
+  .app-shell .m-tarefas td.col-index { order: 0; }
+
+  .app-shell .m-aloc td.cell-title, .app-shell .m-aloc td:nth-child(3) { flex: 1 1 100%; }
+  .app-shell .m-aloc td.col-actions { margin-left: auto; }
+  .app-shell .pessoas-alocadas-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .app-shell .badge-dept, .app-shell .date-chip, .app-shell .status-badge,
+  .app-shell .badge-vencida, .app-shell .badge-completed { white-space: nowrap; }
+  .app-shell .action-btns, .app-shell .order-btns { flex-wrap: nowrap; }
+}
+
+@media (max-width: 768px) {
+  .app-shell .section-header { flex-wrap: nowrap; }
+  .app-shell .section-header__title { font-size: 1rem; }
+  .app-shell .section-header .btn-primary { padding: 8px 12px; font-size: .8rem; }
+  .app-shell .alloc-section .section-header__title { white-space: normal; }
+  .app-shell .pessoa-chip { max-width: 100%; }
+  .app-shell .pessoa-chip span { max-width: none; overflow: visible; text-overflow: clip; white-space: nowrap; }
+}
+
+@media (max-width: 360px) {
+  .app-shell .section-header { padding-left: 10px; padding-right: 10px; gap: 6px; }
+  .app-shell .section-header__title { font-size: .9rem; }
+  .app-shell .section-header .btn-primary { padding: 7px 8px; font-size: .72rem; gap: 4px; }
+}
