@@ -1,0 +1,79 @@
+// Estilos compartilhados dos diálogos simples (pessoa, departamento).
+// Cores vêm dos tokens globais (styles.css) → seguem o tema claro/escuro.
+
+.close:not(:disabled):not(.disabled) { outline: 0; }
+
+.modal-container {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 12, 0.6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  width: 30rem;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 32px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  form { display: flex; flex-direction: column; min-height: 0; }
+  mat-dialog-content { overflow-y: auto; max-height: none; }
+}
+
+.modal-title { color: var(--text-primary); font-weight: 600; font-size: 1.05rem; }
+.close { color: var(--text-secondary); opacity: 1; text-shadow: none; &:hover { color: var(--text-primary); } }
+
+.formatar-mat-form {
+  margin-bottom: 18px;
+  .mat-form-field { display: block; }
+
+  .form-control,
+  select {
+    display: block;
+    box-sizing: border-box !important;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-focus);
+    border-radius: 8px;
+    -webkit-text-fill-color: var(--text-primary);
+    opacity: 1;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus { border-color: var(--primary-text); outline: none; box-shadow: var(--focus-ring); }
+    &::placeholder { color: var(--text-muted); opacity: 1; -webkit-text-fill-color: var(--text-muted); }
+  }
+}
+
+select option { color: var(--text-primary); background: var(--bg-elevated); }
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0 0 6px;
+}
+
+.erro { color: var(--danger); font-size: 0.78rem; display: block; margin-top: 3px; }
+.modal-footer { flex-shrink: 0; }
+
+@media (max-width: 540px) {
+  .modal-content { width: calc(100vw - 24px); margin: 0 12px; }
+}

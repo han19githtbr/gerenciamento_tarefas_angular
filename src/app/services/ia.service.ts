@@ -12,6 +12,10 @@ export interface SugerirPrazoResponse {
   prazoSugerido: string; // formato ISO: "2026-05-17"
   complexidade: string;  // "Simples" | "Média" | "Complexa" | "Muito complexa"
   justificativa: string; // explicação curta gerada pela IA
+  diasUteis?: number;      // dias úteis (seg–sex) estimados; diasSugeridos tem o mesmo valor
+  diasCorridos?: number;   // dias de calendário até prazoSugerido
+  horasEstimadas?: number; // esforço total estimado (0 = não informado)
+  confianca?: string;      // "Alta" | "Média" | "Baixa" (Baixa quando a descrição é vaga/ausente)
 }
 
 export interface GerarDescricaoResponse {
@@ -43,10 +47,12 @@ export class IaService {
    * Envia o título e o departamento da tarefa; recebe a descrição gerada
    * pela IA e a flag "gerado" indicando se a geração foi bem-sucedida.
    */
-  gerarDescricao(titulo: string, departamento: string): Observable<GerarDescricaoResponse> {
+  gerarDescricao(titulo: string, departamento: string, descricaoAtual: string = ''): Observable<GerarDescricaoResponse> {
     return this.http.post<GerarDescricaoResponse>(`${this.BASE}/gerar-descricao`, {
       titulo,
-      departamento
+      departamento,
+      // quando já existe texto, a IA aprimora a descrição em vez de criar do zero
+      descricaoAtual
     });
   }
 }

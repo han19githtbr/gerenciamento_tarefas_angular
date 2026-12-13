@@ -236,8 +236,20 @@ export class UsuarioDashboardComponent implements OnInit, OnDestroy {
     this.auth.logoutUser();
   }
 
+  /** Feedback do botão "Testar alerta" (exibido sob a barra superior). */
+  pushMsg: { ok: boolean; texto: string } | null = null;
+  testandoPush = false;
+
   ativarAlertas(): void {
     this.pwa.ativarPush();
+  }
+
+  async testarAlerta(): Promise<void> {
+    this.testandoPush = true;
+    this.pushMsg = null;
+    const r = await this.pwa.testarPush();
+    this.pushMsg = { ok: r.ok, texto: r.mensagem };
+    this.testandoPush = false;
   }
 
   trackById(index: number, item: any): any {

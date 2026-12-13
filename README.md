@@ -64,9 +64,34 @@ Identidade visual única, definida em `src/styles.css` por tokens (CSS variables
 - Visão Geral com painel **Próximos prazos** (até 5 tarefas não concluídas, ordenadas por prazo; atrasadas em destaque).
 - No mobile (≤ 768px), a navegação vira uma **barra inferior** fixa.
 
+### Mobile (≤ 768px)
+
+- Tabelas viram **cartões empilhados** (cada `<td data-label="...">` mostra o rótulo ao lado do valor), sem rolagem lateral nem títulos quebrados em várias linhas. Para usar em uma nova tabela basta adicionar `class="table-stack"` e `data-label` nas células.
+- Navegação do painel admin em **barra inferior** fixa.
+- Diálogos ocupam a largura da tela sem estourar, e o campo de data respeita a largura do formulário.
+
+### Diálogos e formulários
+
+- Campos, rótulos, selects e botões de **todos** os diálogos (tarefa, pessoa, departamento, finalizar) usam os tokens do tema. Antes, o cartão branco do Bootstrap herdava texto claro e os valores salvos ficavam quase invisíveis. Estilos compartilhados em `components/_dialog-form.scss` e na seção "DIÁLOGOS" de `styles.css`.
+- A descrição da tarefa agora é um `textarea` (comporta o texto gerado pela IA).
+
+### IA na tarefa (descrição e prazo)
+
+- **Descrição:** o botão vira **"Aprimorar com IA"** quando já há texto (envia `descricaoAtual`) e "Gerar com IA" quando está vazio. O resultado vem em 3 linhas (Objetivo / Escopo / Entrega).
+- **Prazo:** estimado em **dias úteis** (a data nunca cai em fim de semana). O retorno mostra dias úteis, complexidade, esforço em horas e **confiança** (baixa quando a descrição é vaga — o front envia a descrição exatamente como está, sem usar o título no lugar dela).
+- O feedback é estruturado (chips + justificativa) e há botão **Desfazer** para reverter o preenchimento da IA.
+- Back-end: veja a seção de IA do README do `gerenciamento-tarefas-back-end`.
+
+### Notificações do app (PWA)
+
+- Botão **Testar alerta** no portal do colaborador (aparece com os alertas ativos): chama `POST /notificacoes/push/test` e explica o resultado. O push de teste sempre é exibido, mesmo com o app aberto.
+- A barra superior mostra o estado quando os alertas estão **bloqueados** (liberar nas configurações do navegador) ou **indisponíveis** (servidor sem chaves VAPID).
+- No Android, o ícone do app instalado mostra um **ponto** (a Badging API numérica não é suportada lá); o número aparece em desktop e iOS.
+- Para funcionar: app **instalado** pelo Chrome ("Instalar app"), permissão de notificações concedida e `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY` definidas no `ms-notificacao`.
+
 ### Pendências conhecidas
 
-- Revisão visual do tema claro na home, no login admin e no painel do colaborador, e dos modais de edição e abas Pessoas/Departamentos/Mensagens.
+- Revisão visual do tema claro na home, no login admin e no painel do colaborador, do diálogo de finalizar tarefa e das abas Pessoas/Departamentos/Mensagens.
 - Botão "Voltar" do login do colaborador ainda usa borda ciano.
 
 ## Configuração de ambientes e API

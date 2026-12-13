@@ -1,12 +1,9 @@
 // src/app/components/adicionar-tarefa/adicionar-tarefa.component.scss
-// Substitua o arquivo inteiro por este conteúdo.
+// Diálogo "Nova/Editar tarefa". Todas as cores vêm dos tokens globais (styles.css),
+// então os campos seguem o tema claro/escuro e o texto salvo nunca fica "apagado".
 
-// ── Variáveis ─────────────────────────────────────────────────────────────
 $ia-purple:    #7c3aed;
-$ia-purple-lt: #ede9fe;
 $ia-teal:      #0891b2;
-$ia-teal-lt:   #e0f2fe;
-$radius:       8px;
 
 // ── Estrutura do modal ────────────────────────────────────────────────────
 .close:not(:disabled):not(.disabled) { outline: 0; }
@@ -14,7 +11,8 @@ $radius:       8px;
 .modal-container {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(5, 7, 12, 0.6);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -22,57 +20,98 @@ $radius:       8px;
 }
 
 .modal-content {
-  background: #fff;
-  width: 32rem;
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  width: 34rem;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
+
+  form { display: flex; flex-direction: column; min-height: 0; }
+  mat-dialog-content { overflow-y: auto; max-height: none; }
 }
 
-// ── Formulário ────────────────────────────────────────────────────────────
-.formatar-mat-form {
-  margin-bottom: 20px;
+.modal-title { color: var(--text-primary); font-weight: 600; font-size: 1.05rem; }
+
+.close {
+  color: var(--text-secondary);
+  opacity: 1;
+  text-shadow: none;
+  &:hover { color: var(--text-primary); }
+}
+
+// ── Campos (todos herdam cor do tema) ─────────────────────────────────────
+.formatar-mat-form,
+.formatar-mat-formC {
+  margin-bottom: 18px;
 
   .mat-form-field { display: block; }
 
-  input { border: 1px solid #d1d5db; }
-
-  .form-control {
-    height: 0;
-    padding: 1.375rem 0.25rem;
-    border-radius: 6px;
-    transition: border-color 0.2s;
-
-    &:focus {
-      border-color: $ia-purple;
-      outline: none;
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
-    }
-  }
-}
-
-.formatar-mat-formC {
-  margin-bottom: 20px;
-
-  .form-control {
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    padding: 0.5rem;
+  .form-control,
+  .departamento {
+    display: block;
+    box-sizing: border-box !important; // matInput usa content-box e estourava a largura
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-focus);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-text-fill-color: var(--text-primary); // vence o autofill/disabled do navegador
+    opacity: 1;
+
+    &::placeholder { color: var(--text-muted); opacity: 1; -webkit-text-fill-color: var(--text-muted); }
 
     &:focus {
-      border-color: $ia-teal;
+      border-color: var(--primary-text);
       outline: none;
-      box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+      box-shadow: var(--focus-ring);
+    }
+
+    &:disabled {
+      color: var(--text-secondary);
+      -webkit-text-fill-color: var(--text-secondary);
+      background-color: var(--bg-hover);
+      cursor: not-allowed;
     }
   }
+
+  .form-control--textarea {
+    min-height: 6.5rem;
+    resize: vertical;
+    line-height: 1.55;
+  }
+
+  input[type='date'].form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 2.75rem !important;
+    min-height: 2.75rem;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+    text-align: left;
+    &::-webkit-date-and-time-value { text-align: left; }
+  }
 }
+
+.departamento option { color: var(--text-primary); background: var(--bg-elevated); }
 
 .form-label {
   font-weight: 600;
   font-size: 0.85rem;
-  color: #374151;
-  margin-right: 8px;
+  color: var(--text-secondary);
+  margin: 0 8px 6px 0;
 }
 
 // ── Label + botão IA lado a lado ──────────────────────────────────────────
@@ -80,18 +119,21 @@ $radius:       8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   margin-bottom: 6px;
   gap: 8px;
+
+  .form-label { margin-bottom: 0; }
 }
 
 // ── Botões de IA ──────────────────────────────────────────────────────────
 .btn-ia {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  background: $ia-purple-lt;
-  color: $ia-purple;
-  border: 1px solid rgba(124, 58, 237, 0.3);
+  gap: 6px;
+  background: rgba($ia-purple, 0.14);
+  color: var(--violet);
+  border: 1px solid rgba($ia-purple, 0.4);
   border-radius: 20px;
   padding: 4px 12px;
   font-size: 0.75rem;
@@ -104,42 +146,32 @@ $radius:       8px;
   &:hover:not(:disabled) {
     background: $ia-purple;
     color: #fff;
-    box-shadow: 0 3px 10px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 3px 10px rgba($ia-purple, 0.35);
     transform: translateY(-1px);
   }
 
   &:active:not(:disabled) { transform: translateY(0); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
 
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-
-  // Variante para "Sugerir Prazo" (azul teal)
   &--prazo {
-    background: $ia-teal-lt;
-    color: $ia-teal;
-    border-color: rgba(8, 145, 178, 0.3);
+    background: rgba($ia-teal, 0.14);
+    color: var(--info);
+    border-color: rgba($ia-teal, 0.4);
 
     &:hover:not(:disabled) {
       background: $ia-teal;
       color: #fff;
-      box-shadow: 0 3px 10px rgba(8, 145, 178, 0.35);
+      box-shadow: 0 3px 10px rgba($ia-teal, 0.35);
     }
   }
 
-  // Estado loading
-  &--loading {
-    pointer-events: none;
-  }
-
+  &--loading { pointer-events: none; }
   &__icon { font-size: 0.8rem; }
 
-  // Spinner inline
   &__spinner {
     width: 12px;
     height: 12px;
-    border: 2px solid rgba(124, 58, 237, 0.25);
+    border: 2px solid rgba($ia-purple, 0.25);
     border-top-color: $ia-purple;
     border-radius: 50%;
     animation: ia-spin 0.7s linear infinite;
@@ -147,34 +179,69 @@ $radius:       8px;
   }
 
   &--prazo &__spinner {
-    border-color: rgba(8, 145, 178, 0.25);
+    border-color: rgba($ia-teal, 0.25);
     border-top-color: $ia-teal;
   }
 }
 
-@keyframes ia-spin {
-  to { transform: rotate(360deg); }
-}
+@keyframes ia-spin { to { transform: rotate(360deg); } }
 
 // ── Feedback inline da IA ─────────────────────────────────────────────────
 .ia-feedback {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  background: linear-gradient(135deg, #f5f3ff 0%, #e0f2fe 100%);
-  border: 1px solid rgba(124, 58, 237, 0.2);
-  border-radius: 8px;
+  gap: 10px;
+  background: rgba($ia-purple, 0.1);
+  border: 1px solid rgba($ia-purple, 0.3);
+  border-radius: 10px;
   padding: 10px 14px;
   margin-bottom: 12px;
   animation: ia-fadein 0.3s ease;
 
-  &__icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  &--aviso { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.4); }
+  &--erro  { background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.4); }
+
+  &__icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; color: var(--violet); }
+  &--aviso &__icon { color: var(--amber); }
+  &--erro  &__icon { color: var(--danger); }
+
+  &__body { flex: 1; min-width: 0; }
+
+  &__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
 
   &__text {
-    font-size: 0.8rem;
-    color: #4b5563;
+    font-size: 0.82rem;
+    color: var(--text-primary);
     line-height: 1.5;
+    overflow-wrap: anywhere;
   }
+
+  &__undo {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 8px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--primary-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover { text-decoration: underline; }
+  }
+}
+
+.ia-chip {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-primary);
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
 }
 
 @keyframes ia-fadein {
@@ -184,35 +251,20 @@ $radius:       8px;
 
 // ── Erros ─────────────────────────────────────────────────────────────────
 .erro {
-  color: #dc2626;
+  color: var(--danger);
   font-size: 0.78rem;
   display: block;
   margin-top: 3px;
 }
 
-// ── Departamento select ───────────────────────────────────────────────────
-.departamento {
-  width: 100%;
-  padding: 0.5rem;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  background: #fff;
-  transition: border-color 0.2s;
-
-  &:focus {
-    border-color: $ia-purple;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
-  }
-}
+// ── Rodapé ────────────────────────────────────────────────────────────────
+.modal-footer { flex-shrink: 0; }
 
 // ── Responsivo ────────────────────────────────────────────────────────────
 @media (max-width: 540px) {
   .modal-content {
-    width: calc(100vw - 32px);
-    max-width: 100%;
-    margin: 0 16px;
+    width: calc(100vw - 24px);
+    margin: 0 12px;
   }
 
   .field-label-row {
@@ -223,4 +275,3 @@ $radius:       8px;
 
   .btn-ia { align-self: flex-start; }
 }
-

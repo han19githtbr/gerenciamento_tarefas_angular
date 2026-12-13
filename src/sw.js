@@ -1,7 +1,7 @@
 /* TaskFlow – service worker (PWA): cache offline basico + Web Push + contador (badge) no icone. */
 'use strict';
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'taskflow-' + VERSION;
 const SHELL = [
   '/',
@@ -91,7 +91,8 @@ self.addEventListener('push', (event) => {
     windows.forEach((c) => c.postMessage({ type: 'PUSH_RECEIVED', badge, tarefaId: data.tarefaId || null }));
 
     // App aberto e visivel: o proprio dashboard atualiza a lista; evita notificacao duplicada na tela
-    if (windows.some((c) => c.visibilityState === 'visible')) return;
+    // (exceto o push de teste, que sempre aparece para o usuario poder conferir o resultado)
+    if (data.tipo !== 'TESTE' && windows.some((c) => c.visibilityState === 'visible')) return;
 
     await self.registration.showNotification(title, {
       body: data.body || '',
