@@ -119,7 +119,7 @@
       </div>
 
       <div class="data-table-wrapper">
-        <table class="data-table">
+        <table class="data-table m-cards m-pessoas">
           <thead>
             <tr>
               <th class="col-index">#</th>
@@ -198,7 +198,7 @@
       </div>
 
       <div class="data-table-wrapper">
-        <table class="data-table">
+        <table class="data-table m-cards m-depts">
           <thead>
             <tr>
               <th class="col-index">#</th>
@@ -273,7 +273,7 @@
       </div>
 
       <div class="data-table-wrapper">
-        <table class="data-table">
+        <table class="data-table m-cards m-tarefas">
           <thead>
             <tr>
               <th class="col-index">#</th>
@@ -303,7 +303,7 @@
                     {{ item.departamento?.titulo || item.departamento || 'Sem departamento' }}
                   </span>
                 </td>
-                <td><strong>{{ item.titulo }}</strong></td>
+                <td class="cell-title"><strong>{{ item.titulo }}</strong></td>
                 <td class="cell-desc">{{ item.descricao }}</td>
                 <td>
                   <span class="date-chip">
@@ -400,7 +400,7 @@
       </div>
 
       <div class="data-table-wrapper">
-        <table class="data-table">
+        <table class="data-table m-cards m-aloc">
           <thead>
             <tr>
               <th>Tarefa</th>
@@ -421,7 +421,7 @@
               </tr>
               <tr *ngFor="let tarefa of tarefasAlocadas" class="data-row"
                   [class.row--vencida]="tarefa.vencida || tarefa.isPrazoVencido">
-                <td><strong>{{ tarefa.titulo }}</strong></td>
+                <td class="cell-title"><strong>{{ tarefa.titulo }}</strong></td>
                 <td><span class="badge-dept">{{ tarefa.departamento }}</span></td>
 
                 <!-- Feature 1: múltiplas pessoas alocadas -->

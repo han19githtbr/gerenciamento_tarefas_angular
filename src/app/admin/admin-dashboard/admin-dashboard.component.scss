@@ -1700,3 +1700,49 @@
   }
   .main-content { padding-bottom: 76px; }
 }
+
+/* ── MOBILE: textos inteiros e botões em uma única linha ── */
+@media (max-width: 768px) {
+  .admin-layout .header-actions { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+  .admin-layout .header-actions button { white-space: nowrap; }
+
+  .admin-layout .notif-text { white-space: normal; overflow: visible; text-overflow: clip; }
+  .admin-layout .conclusao-notif-actions { display: flex; flex-wrap: nowrap; }
+  .admin-layout .conclusao-notif-actions button { white-space: nowrap; }
+
+  .admin-layout .deadlines-section li { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .admin-layout .deadlines-section .dl-title { flex: 1 1 100%; white-space: normal; overflow: visible; }
+
+  .admin-layout .tab-header--collapsible { flex-wrap: nowrap; gap: 8px; }
+  .admin-layout .tab-header--collapsible h2 { flex: 1; min-width: 0; font-size: 1rem; white-space: nowrap; }
+  .admin-layout .tab-header .tab-icon { display: none; }
+  .admin-layout .count-badge { white-space: nowrap; }
+
+  .admin-layout .data-table { overflow: visible; }
+  .admin-layout table.m-cards, .admin-layout table.m-cards tbody { display: block; width: 100%; min-width: 0; }
+  .admin-layout table.m-cards thead { display: none; }
+  .admin-layout table.m-cards tr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 14px 12px; border-bottom: 1px solid var(--border); }
+  .admin-layout table.m-cards td { display: block; min-width: 0; padding: 0; border: 0; text-align: left; }
+  .admin-layout table.m-cards td.c-title { flex: 1 1 0; }
+  .admin-layout table.m-cards td.c-title small { display: block; white-space: normal; max-width: none; }
+  .admin-layout table.m-cards td.c-person { flex: 1 1 100%; }
+  .admin-layout table.m-cards td.c-actions { margin-left: auto; }
+  .admin-layout table.m-cards td.empty-row { flex: 1 1 100%; text-align: center; }
+  .admin-layout .dept-tag, .admin-layout .date-chip, .admin-layout .badge, .admin-layout .btn-edit-task { white-space: nowrap; }
+}
+
+@media (max-width: 400px) {
+  .admin-layout .header-actions .btn-refresh, .admin-layout .header-actions .btn-back { padding-left: 10px; padding-right: 10px; font-size: .8rem; }
+}
+
+@media (max-width: 768px) {
+  .admin-layout table.m-cards td.c-title { flex: 1 1 calc(100% - 56px); }
+  .admin-layout table.m-cards td.c-dept { flex: 1 1 100%; }
+}
+
+@media (max-width: 360px) {
+  .admin-layout .sidebar-nav button { min-width: 0; padding-left: 1px; padding-right: 1px; font-size: .56rem; letter-spacing: -.02em; white-space: nowrap; }
+  .admin-layout .msg-from { min-width: 0; }
+  .admin-layout .msg-from > div { min-width: 0; }
+  .admin-layout .msg-from strong { display: block; overflow-wrap: anywhere; font-size: .78rem; }
+}

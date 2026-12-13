@@ -250,7 +250,7 @@
         <h2>Todas as Tarefas <span class="count-badge">{{ todasTarefas.length }}</span></h2>
       </div>
       <div class="data-table">
-        <table>
+        <table class="m-cards">
           <thead>
             <tr>
               <th>ID</th>
@@ -265,30 +265,30 @@
           <tbody>
             <tr *ngFor="let t of todasTarefas">
               <td class="id-cell">#{{ t.id }}</td>
-              <td>
+              <td class="c-title">
                 <strong>{{ t.titulo }}</strong>
                 <small>{{ formatarDescricao(t.descricao) }}</small>
               </td>
-              <td>
+              <td class="c-dept">
                 <span class="dept-tag">{{ t.departamento || '—' }}</span>
               </td>
-              <td>
+              <td class="c-person">
                 <div class="person-chip" *ngIf="t.pessoa; else noPessoa">
                   <span class="mini-avatar">{{ t.pessoa?.nome?.[0]?.toUpperCase() }}</span>
                   {{ t.pessoa?.nome }}
                 </div>
                 <ng-template #noPessoa><span class="no-person">Não alocada</span></ng-template>
               </td>
-              <td>
+              <td class="c-date">
                 <span class="date-chip" [class.prazo-urgente]="isPrazoUrgente(t.prazo)">
                   {{ t.prazo | date:'dd/MM/yyyy' }}
                   <span *ngIf="isPrazoUrgente(t.prazo)" class="urgente">!</span>
                 </span>
               </td>
-              <td>
+              <td class="c-status">
                 <span class="badge" [ngClass]="'badge-' + getStatusBadge(t)">{{ getStatusLabel(t) }}</span>
               </td>
-              <td>
+              <td class="c-actions">
                 <button class="btn-edit-task" (click)="abrirEdicaoTarefa(t)" title="Editar tarefa">
                   <i class="fas fa-pen" aria-hidden="true"></i> Editar
                 </button>
