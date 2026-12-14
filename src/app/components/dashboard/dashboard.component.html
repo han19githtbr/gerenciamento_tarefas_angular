@@ -119,7 +119,7 @@
       </div>
 
       <div class="data-table-wrapper">
-        <table class="data-table m-cards m-pessoas">
+        <table class="table-stack data-table">
           <thead>
             <tr>
               <th class="col-index">#</th>
@@ -139,19 +139,19 @@
                 </td>
               </tr>
               <tr *ngFor="let item of pessoas; let i = index" cdkDrag class="data-row">
-                <td class="col-index">
+                <td class="col-index" data-label="Nº">
                   <span class="row-index">{{ i + 1 }}</span>
                 </td>
-                <td>
+                <td data-label="Nome">
                   <div class="cell-with-avatar">
                     <div class="avatar">{{ item.nome?.charAt(0) }}</div>
                     <span>{{ item.nome }}</span>
                   </div>
                 </td>
-                <td>
+                <td data-label="Departamento">
                   <span class="badge-dept">{{ item.departamento }}</span>
                 </td>
-                <td class="col-order">
+                <td class="col-order" data-label="Ordem">
                   <div class="order-btns">
                     <button class="btn-order" *ngIf="i !== 0" (click)="upPeople(i)" title="Mover acima">
                       <i class="fa fa-chevron-up"></i>
@@ -161,7 +161,7 @@
                     </button>
                   </div>
                 </td>
-                <td class="col-actions">
+                <td class="col-actions" data-label="Ações">
                   <div class="action-btns">
                     <button class="btn-action btn-action--danger" (click)="removerPessoa(item)" title="Remover">
                       <i class="fa fa-trash-alt"></i>
@@ -198,7 +198,7 @@
       </div>
 
       <div class="data-table-wrapper">
-        <table class="data-table m-cards m-depts">
+        <table class="table-stack data-table">
           <thead>
             <tr>
               <th class="col-index">#</th>
@@ -217,16 +217,16 @@
                 </td>
               </tr>
               <tr *ngFor="let item of departamentos; let i = index" cdkDrag class="data-row">
-                <td class="col-index">
+                <td class="col-index" data-label="Nº">
                   <span class="row-index">{{ i + 1 }}</span>
                 </td>
-                <td>
+                <td data-label="Título">
                   <div class="dept-name">
                     <i class="fa fa-circle dept-dot"></i>
                     {{ item.titulo }}
                   </div>
                 </td>
-                <td class="col-order">
+                <td class="col-order" data-label="Ordem">
                   <div class="order-btns">
                     <button class="btn-order" *ngIf="i !== 0" (click)="upDepartment(i)" title="Mover acima">
                       <i class="fa fa-chevron-up"></i>
@@ -236,7 +236,7 @@
                     </button>
                   </div>
                 </td>
-                <td class="col-actions">
+                <td class="col-actions" data-label="Ações">
                   <div class="action-btns">
                     <button class="btn-action btn-action--danger" (click)="removerDepartamento(item)" title="Remover">
                       <i class="fa fa-trash-alt"></i>
@@ -273,7 +273,7 @@
       </div>
 
       <div class="data-table-wrapper">
-        <table class="data-table m-cards m-tarefas">
+        <table class="table-stack data-table">
           <thead>
             <tr>
               <th class="col-index">#</th>
@@ -295,23 +295,23 @@
                 </td>
               </tr>
               <tr *ngFor="let item of tarefas; let i = index" cdkDrag class="data-row">
-                <td class="col-index">
+                <td class="col-index" data-label="Nº">
                   <span class="row-index">{{ item.id || i + 1 }}</span>
                 </td>
-                <td>
+                <td data-label="Departamento">
                   <span class="badge-dept">
                     {{ item.departamento?.titulo || item.departamento || 'Sem departamento' }}
                   </span>
                 </td>
-                <td class="cell-title"><strong>{{ item.titulo }}</strong></td>
-                <td class="cell-desc">{{ item.descricao }}</td>
-                <td>
+                <td data-label="Título"><strong>{{ item.titulo }}</strong></td>
+                <td class="cell-desc" data-label="Descrição">{{ item.descricao }}</td>
+                <td data-label="Prazo">
                   <span class="date-chip">
                     <i class="fa fa-calendar"></i>
                     {{ item.prazo | date:'dd/MM/yyyy' }}
                   </span>
                 </td>
-                <td class="col-order">
+                <td class="col-order" data-label="Ordem">
                   <div class="order-btns">
                     <button class="btn-order" *ngIf="i !== 0" (click)="upTask(i)" title="Mover acima">
                       <i class="fa fa-chevron-up"></i>
@@ -321,7 +321,7 @@
                     </button>
                   </div>
                 </td>
-                <td class="col-actions">
+                <td class="col-actions" data-label="Ações">
                   <div class="action-btns">
                     <button class="btn-action btn-action--danger" (click)="removerTarefa(item)" title="Remover">
                       <i class="fa fa-trash-alt"></i>
@@ -400,7 +400,7 @@
       </div>
 
       <div class="data-table-wrapper">
-        <table class="data-table m-cards m-aloc">
+        <table class="table-stack data-table">
           <thead>
             <tr>
               <th>Tarefa</th>
@@ -421,11 +421,11 @@
               </tr>
               <tr *ngFor="let tarefa of tarefasAlocadas" class="data-row"
                   [class.row--vencida]="tarefa.vencida || tarefa.isPrazoVencido">
-                <td class="cell-title"><strong>{{ tarefa.titulo }}</strong></td>
-                <td><span class="badge-dept">{{ tarefa.departamento }}</span></td>
+                <td data-label="Tarefa"><strong>{{ tarefa.titulo }}</strong></td>
+                <td data-label="Departamento"><span class="badge-dept">{{ tarefa.departamento }}</span></td>
 
                 <!-- Feature 1: múltiplas pessoas alocadas -->
-                <td>
+                <td data-label="Pessoas Alocadas">
                   <div class="pessoas-alocadas-list">
                     <ng-container *ngIf="tarefa.pessoasAlocadas?.length > 0; else legacyPessoa">
                       <div class="pessoa-chip"
@@ -454,7 +454,7 @@
                   </div>
                 </td>
 
-                <td>
+                <td data-label="Prazo">
                   <span class="date-chip" [class.date-chip--vencida]="tarefa.vencida || tarefa.isPrazoVencido">
                     <i class="fa fa-calendar"></i>
                     {{ tarefa.prazo | date:'dd/MM/yyyy' }}
@@ -462,7 +462,7 @@
                 </td>
 
                 <!-- Feature 5: status "Pendente" com piscar quando vencida -->
-                <td>
+                <td data-label="Status">
                   <span class="status-badge"
                         [ngClass]="{
                           'status-badge--done':    tarefa.finalizado,
@@ -479,7 +479,7 @@
                   </span>
                 </td>
 
-                <td class="col-actions">
+                <td class="col-actions" data-label="Ações">
                   <div class="action-btns">
                     <button *ngIf="!tarefa.finalizado && !(tarefa.vencida || tarefa.isPrazoVencido)"
                             class="btn-action btn-action--success"

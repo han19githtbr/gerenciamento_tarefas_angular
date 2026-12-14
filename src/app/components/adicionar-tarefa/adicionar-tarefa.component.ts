@@ -45,7 +45,8 @@ export class AdicionarTarefaComponent implements OnInit {
   // ── Estado da IA ─────────────────────────────────────────────────────────
   iaLoadingDescricao = false;   // spinner do botão "Gerar Descrição"
   iaLoadingPrazo     = false;   // spinner do botão "Sugerir Prazo"
-  iaMensagem: string = '';      // feedback inline abaixo dos botões de IA
+  iaFeedback: { tipo: 'ok' | 'aviso' | 'erro'; texto: string; chips?: string[]; desfazer?: boolean } | null = null;
+  private iaDesfazer: (() => void) | null = null;
   // ─────────────────────────────────────────────────────────────────────────
 
   constructor(
@@ -104,37 +105,49 @@ export class AdicionarTarefaComponent implements OnInit {
     });
   }
 
-  // ── Feature 3: Gerar descrição ────────────────────────────────────────────
+  // ── Feature 3: Gerar / aprimorar descrição ───────────────────────────────
+
+  /** Rótulo do botão: aprimora quando já existe texto, gera quando está vazio. */
+  get temDescricao(): boolean {
+    return !!this.form.get('descricao')?.value?.trim();
+  }
 
   gerarDescricaoComIA(): void {
     const titulo = this.form.get('titulo')?.value?.trim();
     if (!titulo) {
-      this.iaMensagem = '⚠️ Preencha o título antes de gerar a descrição.';
+      this.iaFeedback = { tipo: 'aviso', texto: 'Preencha o título antes de gerar a descrição.' };
       return;
     }
 
     const departamento = this.obterNomeDepartamentoSelecionado();
+    const descricaoAnterior = this.form.get('descricao')?.value || '';
+    const aprimorando = !!descricaoAnterior.trim();
 
     this.iaLoadingDescricao = true;
-    this.iaMensagem = '';
+    this.iaFeedback = null;
 
-    this.iaService.gerarDescricao(titulo, departamento).subscribe({
+    this.iaService.gerarDescricao(titulo, departamento, descricaoAnterior.trim()).subscribe({
       next: (res) => {
         this.iaLoadingDescricao = false;
 
         if (!res.gerado) {
-          // A IA não conseguiu gerar algo além do título (chave ausente,
-          // erro na API ou resposta praticamente igual ao título) — isso é
-          // um aviso real, não um sucesso.
-          this.iaMensagem = '⚠️ IA indisponível no momento. Escreva a descrição manualmente ou tente novamente.';
+          // A IA não conseguiu gerar algo além do título (chave ausente, erro na API ou
+          // resposta praticamente igual ao título) — é um aviso real, não um sucesso.
+          this.iaFeedback = { tipo: 'aviso',
+            texto: 'IA indisponível no momento. Escreva a descrição manualmente ou tente novamente.' };
           return;
         }
 
         this.form.patchValue({ descricao: res.descricao });
-        this.iaMensagem = '✅ Descrição gerada pela IA com sucesso!';
+        this.form.get('descricao')?.markAsDirty();
+        this.iaDesfazer = () => this.form.patchValue({ descricao: descricaoAnterior });
+        this.iaFeedback = { tipo: 'ok',
+          texto: aprimorando ? 'Descrição aprimorada pela IA. Revise antes de salvar.'
+                             : 'Descrição gerada pela IA. Revise antes de salvar.',
+          desfazer: aprimorando };
       },
       error: () => {
-        this.iaMensagem = '❌ Erro ao gerar descrição. Tente novamente.';
+        this.iaFeedback = { tipo: 'erro', texto: 'Erro ao gerar a descrição. Tente novamente.' };
         this.iaLoadingDescricao = false;
       }
     });
@@ -144,31 +157,57 @@ export class AdicionarTarefaComponent implements OnInit {
 
   sugerirPrazoComIA(): void {
     const titulo    = this.form.get('titulo')?.value?.trim();
-    const descricao = this.form.get('descricao')?.value?.trim();
+    const descricao = this.form.get('descricao')?.value?.trim() || '';
 
     if (!titulo) {
-      this.iaMensagem = '⚠️ Preencha o título antes de sugerir o prazo.';
+      this.iaFeedback = { tipo: 'aviso', texto: 'Preencha o título antes de sugerir o prazo.' };
       return;
     }
 
     const departamento = this.obterNomeDepartamentoSelecionado();
+    const prazoAnterior = this.form.get('prazo')?.value || '';
 
     this.iaLoadingPrazo = true;
-    this.iaMensagem = '';
+    this.iaFeedback = null;
 
-    this.iaService.sugerirPrazo(titulo, descricao || titulo, departamento).subscribe({
+    // A descrição vai exatamente como está (vazia inclusive): o servidor reduz a confiança
+    // da estimativa quando ela é vaga, em vez de tratar o título como se fosse a descrição.
+    this.iaService.sugerirPrazo(titulo, descricao, departamento).subscribe({
       next: (res) => {
         this.form.patchValue({ prazo: res.prazoSugerido });
-        this.iaMensagem =
-          `✅ Prazo sugerido pela IA: ${res.diasSugeridos} dias (${this.formatarData(res.prazoSugerido)}) ` +
-          `— Complexidade: ${res.complexidade}. ${res.justificativa}`;
+        this.form.get('prazo')?.markAsDirty();
+        this.iaDesfazer = () => this.form.patchValue({ prazo: prazoAnterior });
+
+        const dias = res.diasUteis ?? res.diasSugeridos;
+        const chips: string[] = [
+          `${dias} ${dias === 1 ? 'dia útil' : 'dias úteis'} · ${this.formatarData(res.prazoSugerido)}`,
+          `Complexidade: ${res.complexidade}`
+        ];
+        if (res.horasEstimadas) { chips.push(`~${res.horasEstimadas}h de esforço`); }
+        if (res.confianca)      { chips.push(`Confiança: ${res.confianca}`); }
+
+        const baixa = (res.confianca || '').toLowerCase().startsWith('baix');
+        this.iaFeedback = {
+          tipo: baixa ? 'aviso' : 'ok',
+          texto: res.justificativa + (baixa && !descricao
+            ? ' Detalhe a descrição para uma estimativa mais precisa.' : ''),
+          chips,
+          desfazer: !!prazoAnterior
+        };
         this.iaLoadingPrazo = false;
       },
       error: () => {
-        this.iaMensagem = '❌ Erro ao sugerir prazo. Tente novamente.';
+        this.iaFeedback = { tipo: 'erro', texto: 'Erro ao sugerir o prazo. Tente novamente.' };
         this.iaLoadingPrazo = false;
       }
     });
+  }
+
+  /** Reverte o último preenchimento feito pela IA (descrição ou prazo). */
+  desfazerIA(): void {
+    if (this.iaDesfazer) { this.iaDesfazer(); }
+    this.iaDesfazer = null;
+    this.iaFeedback = null;
   }
 
   /**

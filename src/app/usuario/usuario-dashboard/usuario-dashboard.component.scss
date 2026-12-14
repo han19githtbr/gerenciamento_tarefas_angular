@@ -878,7 +878,31 @@ $ia-glow:       rgba(124, 58, 237, 0.18);
   cursor: pointer;
   white-space: nowrap;
 
-  &:hover { background: rgba(0, 180, 216, 0.12); }
+  &:hover:not(:disabled) { background: rgba(99, 102, 241, 0.14); }
+  &:disabled { opacity: 0.6; cursor: progress; }
+}
+
+
+/* ── Alertas push: dicas de estado e resultado do teste ───── */
+.push-hint {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.78rem; color: var(--text-muted); white-space: nowrap;
+  &--warn { color: #fbbf24; }
+}
+
+.push-status {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin: 12px auto 0; max-width: 860px; padding: 10px 14px;
+  border-radius: 10px; font-size: 0.85rem; line-height: 1.45;
+  background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35);
+  color: var(--text-primary);
+  > i { margin-top: 2px; color: #fbbf24; }
+  > span { flex: 1; min-width: 0; }
+  &--ok { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); > i { color: #34d399; } }
+  &__close {
+    background: none; border: 0; color: var(--text-muted); cursor: pointer; padding: 2px 6px;
+    &:hover { color: var(--text-primary); }
+  }
 }
 
 // Mobile: etiquetas lado a lado e botões em uma única linha

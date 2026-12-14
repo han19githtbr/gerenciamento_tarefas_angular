@@ -232,17 +232,20 @@ h1 {
   background: #000000;
   border: 1px solid #818cf8;
   border-radius: 12px;
-  color: #818cf8;
+  color: #ffffff;
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   font-family: 'Inter', sans-serif;
   letter-spacing: 0.15px;
+  opacity: 1;
+  -webkit-text-fill-color: #ffffff;
+  text-shadow: none;
   transition: all 0.2s ease;
   box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 
   &:hover {
-    background: #3c3b3b;
+    background: #1f1f2b;
     box-shadow: 0 4px 16px rgba(0,0,0,0.4);
     transform: translateY(-1px);
   }
@@ -302,7 +305,7 @@ h1 {
 .nav-pill--ghost {
   background: rgba(23, 24, 24, 0.649);
   border-color: rgb(0, 208, 255);
-  color: rgba(176, 229, 188, 0.968);
+  color: #e6fff0;
 
   &:hover {
     background: rgba(255,255,255,0.1);
@@ -315,7 +318,7 @@ h1 {
 .nav-pill--admin {
   background: rgba(99,102,241,0.1);
   border-color: rgba(99,102,241,0.25);
-  color: #ff8fa3;
+  color: #ffb3c1;
 
   &:hover {
     background: rgba(99,102,241,0.2);
@@ -394,6 +397,25 @@ h1 {
     border-color: var(--border) !important;
     color: var(--text-primary) !important;
     &:focus { border-color: var(--blue) !important; }
+  }
+
+  .btn-google-custom {
+    background: #ffffff !important;
+    color: #1f2937 !important;
+    -webkit-text-fill-color: #1f2937 !important;
+    border-color: #818cf8 !important;
+    &:hover { background: #eef0ff !important; }
+  }
+  .nav-pill--ghost {
+    background: #ffffff !important;
+    border-color: #0891b2 !important;
+    color: #0f172a !important;
+    &:hover { background: #ecfeff !important; }
+  }
+  .nav-pill--admin {
+    background: #eef0ff !important;
+    border-color: rgba(99,102,241,0.5) !important;
+    color: #4338ca !important;
   }
 }
 

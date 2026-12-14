@@ -97,6 +97,27 @@ export class PwaService {
     return this.inscrever(true);
   }
 
+  /** Pede ao servidor um push de teste para os aparelhos deste usuário e explica o resultado. */
+  async testarPush(): Promise<{ ok: boolean; mensagem: string }> {
+    try {
+      const r: any = await this.http.post(this.PUSH_API + '/test', {},
+        { context: this.silencioso() }).toPromise();
+      switch (r && r.resultado) {
+        case 'ENVIADO':
+          return { ok: true, mensagem: 'Notificação de teste enviada. Ela deve chegar em instantes; '
+            + 'no Android, o ícone do app mostra um ponto enquanto a notificação não for dispensada.' };
+        case 'SEM_DISPOSITIVO':
+          return { ok: false, mensagem: 'Este aparelho ainda não está inscrito. Toque em "Ativar alertas" e permita as notificações.' };
+        case 'DESATIVADO':
+          return { ok: false, mensagem: 'Alertas indisponíveis: o servidor está sem as chaves de Web Push (VAPID) configuradas.' };
+        default:
+          return { ok: false, mensagem: 'Resposta inesperada do servidor ao testar os alertas.' };
+      }
+    } catch {
+      return { ok: false, mensagem: 'Não foi possível contatar o servidor para testar os alertas.' };
+    }
+  }
+
   /** Logout: remove o aparelho do usuário atual no servidor (chamar ANTES de apagar o token). */
   async desativarNesteAparelho(): Promise<void> {
     this.atualizarBadge(0);

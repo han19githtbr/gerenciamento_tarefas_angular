@@ -521,3 +521,136 @@ html[data-theme="light"] .cdk-drag-preview {
 
 /* Datas atrasadas continuam em vermelho no tema claro */
 html[data-theme="light"] .dl-date.late { color: var(--danger) !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   MOBILE — tabelas viram cartões empilhados (sem rolagem lateral)
+   Cada <td data-label="..."> mostra seu rótulo à esquerda.
+══════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .table-stack,
+  .table-stack tbody { display: block !important; width: 100% !important; min-width: 0 !important; }
+
+  .table-stack thead {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0);
+  }
+
+  .table-stack tr {
+    display: block !important;
+    margin: 0 0 12px !important;
+    padding: 12px 14px !important;
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius-md) !important;
+  }
+
+  .table-stack td {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 8px 0 !important;
+    border: 0 !important;
+    border-bottom: 1px dashed var(--border) !important;
+    text-align: right !important;
+    white-space: normal !important;
+    min-width: 0;
+  }
+  .table-stack td:last-child { border-bottom: 0 !important; }
+
+  .table-stack td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: left;
+  }
+
+  /* Colunas auxiliares sem valor para o leitor mobile */
+  .table-stack td.col-index { display: none !important; }
+
+  /* Campos longos: rótulo em cima, texto embaixo */
+  .table-stack td.cell-desc,
+  .table-stack td[data-label="Título / Descrição"] {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left !important;
+  }
+
+  .table-stack td.col-actions,
+  .table-stack td[data-label="Ações"] { justify-content: flex-end; gap: 8px; }
+  .table-stack td.col-actions::before,
+  .table-stack td[data-label="Ações"]::before { margin-right: auto; }
+
+  /* Linha de estado vazio (colspan) */
+  .table-stack td:not([data-label]) {
+    display: block !important; text-align: center !important; border: 0 !important;
+  }
+
+  /* Wrappers das tabelas não precisam mais rolar lateralmente */
+  .data-table, .data-table-wrapper { overflow-x: visible !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   DIÁLOGOS — campos e botões herdam o tema (todos os formulários)
+══════════════════════════════════════════════════════════════ */
+.mat-dialog-container .form-control,
+.mat-dialog-container select,
+.mat-dialog-container textarea,
+.mat-dialog-container input:not([type="checkbox"]):not([type="radio"]) {
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-focus);
+  -webkit-text-fill-color: var(--text-primary);
+  opacity: 1;
+}
+.mat-dialog-container ::placeholder { color: var(--text-muted); opacity: 1; -webkit-text-fill-color: var(--text-muted); }
+.mat-dialog-container label,
+.mat-dialog-container .form-label { color: var(--text-secondary); }
+.mat-dialog-container .modal-title,
+.mat-dialog-container h5 { color: var(--text-primary); }
+.mat-dialog-container .close { color: var(--text-secondary); opacity: 1; text-shadow: none; }
+.mat-dialog-container .close:hover { color: var(--text-primary); }
+
+.mat-dialog-container .btn-primary {
+  background: var(--brand-gradient);
+  border: 0;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.5rem 1.1rem;
+}
+.mat-dialog-container .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+.mat-dialog-container .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+.mat-dialog-container .btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-focus);
+  border-radius: 8px;
+  padding: 0.5rem 1.1rem;
+}
+.mat-dialog-container .btn-secondary:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+/* Bootstrap .modal-content (usado nos diálogos de pessoa/departamento) segue o tema */
+.modal-content {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+/* ── Mobile: refinamentos finais dos cartões de tabela ─────────── */
+@media (max-width: 768px) {
+  .table-stack td.id-cell,
+  .table-stack td[data-label="ID"] { display: none !important; }
+
+  .table-stack td[data-label="Título / Descrição"]::before { display: none; }
+  .table-stack td[data-label="Título / Descrição"] { padding-top: 0 !important; }
+
+  .data-table-wrapper { padding: 0 12px 12px !important; }
+}

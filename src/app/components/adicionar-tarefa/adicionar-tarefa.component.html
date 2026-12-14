@@ -73,12 +73,12 @@
                             (click)="gerarDescricaoComIA()">
                       <span class="btn-ia__icon" *ngIf="!iaLoadingDescricao"><i class="fas fa-magic" aria-hidden="true"></i></span>
                       <span class="btn-ia__spinner" *ngIf="iaLoadingDescricao"></span>
-                      {{ iaLoadingDescricao ? 'Gerando...' : 'Gerar com IA' }}
+                      {{ iaLoadingDescricao ? 'Gerando...' : (temDescricao ? 'Aprimorar com IA' : 'Gerar com IA') }}
                     </button>
                   </div>
 
-                  <input matInput formControlName="descricao" type="text" required
-                        id="descricaoInput" class="form-control" />
+                  <textarea matInput formControlName="descricao" required rows="5"
+                            id="descricaoInput" class="form-control form-control--textarea"></textarea>
                   <div *ngIf="form.get('descricao')?.dirty || form.get('descricao')?.touched">
                     <mat-error class="erro" *ngIf="form.get('descricao').hasError('required')">
                       O campo descrição é obrigatório.
@@ -137,9 +137,20 @@
                 </div>
 
                 <!-- Feedback inline da IA -->
-                <div class="ia-feedback" *ngIf="iaMensagem" role="status" aria-live="polite">
-                  <span class="ia-feedback__icon" aria-hidden="true"><i class="fas fa-robot" aria-hidden="true"></i></span>
-                  <span class="ia-feedback__text">{{ iaMensagem }}</span>
+                <div class="ia-feedback" *ngIf="iaFeedback" role="status" aria-live="polite"
+                     [ngClass]="'ia-feedback--' + iaFeedback.tipo">
+                  <span class="ia-feedback__icon" aria-hidden="true">
+                    <i class="fas" [ngClass]="iaFeedback.tipo === 'ok' ? 'fa-robot' : 'fa-exclamation-triangle'"></i>
+                  </span>
+                  <div class="ia-feedback__body">
+                    <div class="ia-feedback__chips" *ngIf="iaFeedback.chips?.length">
+                      <span class="ia-chip" *ngFor="let c of iaFeedback.chips">{{ c }}</span>
+                    </div>
+                    <span class="ia-feedback__text">{{ iaFeedback.texto }}</span>
+                    <button type="button" class="ia-feedback__undo" *ngIf="iaFeedback.desfazer" (click)="desfazerIA()">
+                      <i class="fas fa-undo" aria-hidden="true"></i> Desfazer
+                    </button>
+                  </div>
                 </div>
 
             </div>

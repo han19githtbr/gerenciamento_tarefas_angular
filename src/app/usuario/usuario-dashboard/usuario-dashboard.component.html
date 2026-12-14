@@ -20,6 +20,19 @@
               (click)="ativarAlertas()" title="Receba um aviso quando faltar 1 dia para uma tarefa vencer">
         <i class="fas fa-bell" aria-hidden="true"></i> Ativar alertas
       </button>
+      <button *ngIf="(pwa.estadoPush$ | async) === 'ativo'" type="button" class="btn-pwa"
+              (click)="testarAlerta()" [disabled]="testandoPush"
+              title="Envia uma notificação de teste para este aparelho">
+        <i class="fas fa-bell" aria-hidden="true"></i> {{ testandoPush ? 'Enviando...' : 'Testar alerta' }}
+      </button>
+      <span *ngIf="(pwa.estadoPush$ | async) === 'bloqueado'" class="push-hint push-hint--warn"
+            title="Libere as notificações deste site nas configurações do navegador">
+        <i class="fas fa-bell-slash" aria-hidden="true"></i> Alertas bloqueados
+      </span>
+      <span *ngIf="(pwa.estadoPush$ | async) === 'indisponivel'" class="push-hint"
+            title="O servidor ainda não tem as chaves de Web Push configuradas">
+        <i class="fas fa-bell-slash" aria-hidden="true"></i> Alertas indisponíveis
+      </span>
       <!-- Notificações -->
       <div class="notif-bell" *ngIf="notificacoes.length > 0" aria-label="Notificações pendentes" aria-live="polite">
         <span class="notif-count">{{ notificacoes.length }}</span>
@@ -33,6 +46,15 @@
       <app-theme-toggle></app-theme-toggle>
     </div>
   </header>
+
+  <!-- Resultado do teste de alerta -->
+  <div class="push-status" *ngIf="pushMsg" [class.push-status--ok]="pushMsg.ok" role="status" aria-live="polite">
+    <i class="fas" [ngClass]="pushMsg.ok ? 'fa-check-circle' : 'fa-exclamation-triangle'" aria-hidden="true"></i>
+    <span>{{ pushMsg.texto }}</span>
+    <button type="button" class="push-status__close" (click)="pushMsg = null" aria-label="Fechar">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+  </div>
 
   <!-- Notification Banner -->
   <div class="notif-banners" *ngIf="notificacoes.length > 0" aria-live="polite">
