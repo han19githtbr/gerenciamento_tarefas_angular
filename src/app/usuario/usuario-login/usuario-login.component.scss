@@ -233,8 +233,11 @@ h1 {
   border: 1px solid var(--google-border);
   border-radius: 12px;
   color: var(--google-fg);
+  -webkit-text-fill-color: var(--google-fg);
+  opacity: 1;
+  text-shadow: none;
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   font-family: var(--font-ui);
   letter-spacing: 0.15px;
@@ -395,4 +398,29 @@ h1 {
     color: var(--text-primary) !important;
     &:focus { border-color: var(--blue) !important; }
   }
+
+  .btn-google-custom {
+    background: #ffffff !important;
+    color: #1f2937 !important;
+    -webkit-text-fill-color: #1f2937 !important;
+    border-color: #818cf8 !important;
+    &:hover { background: #eef0ff !important; }
+  }
+  .nav-pill--ghost {
+    background: #ffffff !important;
+    border-color: #0891b2 !important;
+    color: #0f172a !important;
+    &:hover { background: #ecfeff !important; }
+  }
+  .nav-pill--admin {
+    background: #eef0ff !important;
+    border-color: rgba(99,102,241,0.5) !important;
+    color: #4338ca !important;
+  }
+}
+
+// Mobile: "Voltar" e "Área Admin" na mesma linha, como no desktop
+@media (max-width: 480px) {
+  .login-footer-nav { flex-direction: row; }
+  .nav-pill { flex: 1 1 0; width: auto; white-space: nowrap; }
 }

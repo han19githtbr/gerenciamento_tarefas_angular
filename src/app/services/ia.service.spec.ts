@@ -52,7 +52,24 @@ describe('IaService', () => {
 
     const req = httpMock.expectOne(`${environment.apiUrl}/ia/gerar-descricao`);
     expect(req.request.method).toBe('POST');
-    expect(req.request.body).toEqual({ titulo: 'Configurar CI', departamento: 'DevOps' });
+    expect(req.request.body).toEqual({ titulo: 'Configurar CI', departamento: 'DevOps', descricaoAtual: '' });
+    req.flush(mockResponse);
+  });
+
+  it('deve enviar a descricao atual ao aprimorar uma descricao existente', () => {
+    const mockResponse = { descricao: 'Descrição aprimorada', gerado: true };
+
+    service.gerarDescricao('Configurar CI', 'DevOps', 'Texto existente').subscribe(res => {
+      expect(res.descricao).toBe('Descrição aprimorada');
+    });
+
+    const req = httpMock.expectOne(`${environment.apiUrl}/ia/gerar-descricao`);
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual({
+      titulo: 'Configurar CI',
+      departamento: 'DevOps',
+      descricaoAtual: 'Texto existente'
+    });
     req.flush(mockResponse);
   });
 });

@@ -151,8 +151,11 @@
   border: 1px solid var(--google-border);
   border-radius: 12px;
   color: var(--google-fg);
+  -webkit-text-fill-color: var(--google-fg);
+  opacity: 1;
+  text-shadow: none;
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   font-family: var(--font-ui);
   letter-spacing: 0.15px;
