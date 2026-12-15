@@ -70,6 +70,18 @@ Identidade visual única, definida em `src/styles.css` por tokens (CSS variables
 - Navegação do painel admin em **barra inferior** fixa.
 - Diálogos ocupam a largura da tela sem estourar, e o campo de data respeita a largura do formulário.
 
+### Barra superior no celular
+
+- No portal do colaborador, a barra superior cabe em **uma linha** em qualquer largura (testado em 360, 390 e 412 px): as ações (instalar app, alertas, sair) viram **botões só com ícone** (com `aria-label`/`title`), o e-mail vira só o avatar e o botão de tema nunca sai da tela. Em ≤ 400 px o título fica só "TaskFlow".
+- Para reutilizar: coloque o texto de cada botão dentro de `<span class="btn-label">`; ele é ocultado automaticamente em telas pequenas.
+
+### Contraste de botões e textos (WCAG AA)
+
+- **Botão "Sign in with Google"** (portal do colaborador e admin) segue as diretrizes de marca do Google, com tokens `--google-*` para os temas escuro e claro. Antes ele ficava preto com texto quase invisível no tema claro.
+- Botões preenchidos com cor de destaque usam o token `--on-accent` (texto escuro sobre cores claras no tema escuro, branco sobre cores escuras no tema claro).
+- Removidos dois vazamentos de estilo: um bloco `:root` no componente `dashboard` que redefinia toda a paleta com valores do tema escuro, e uma regra global do tema claro que forçava `color: ... !important` em todo `span`, `a` e `button`. Status e selos agora usam os tokens semânticos (`--success`, `--amber`, `--danger`, `--primary-text`).
+- A auditoria automática (headless) não encontra mais textos abaixo de 3:1 nas telas de login, painel admin e portal do colaborador em ambos os temas.
+
 ### Diálogos e formulários
 
 - Campos, rótulos, selects e botões de **todos** os diálogos (tarefa, pessoa, departamento, finalizar) usam os tokens do tema. Antes, o cartão branco do Bootstrap herdava texto claro e os valores salvos ficavam quase invisíveis. Estilos compartilhados em `components/_dialog-form.scss` e na seção "DIÁLOGOS" de `styles.css`.
@@ -92,7 +104,6 @@ Identidade visual única, definida em `src/styles.css` por tokens (CSS variables
 ### Pendências conhecidas
 
 - Revisão visual do tema claro na home, no login admin e no painel do colaborador, do diálogo de finalizar tarefa e das abas Pessoas/Departamentos/Mensagens.
-- Botão "Voltar" do login do colaborador ainda usa borda ciano.
 
 ## Configuração de ambientes e API
 

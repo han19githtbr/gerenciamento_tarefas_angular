@@ -6,56 +6,9 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
 // ── TOKENS ─────────────────────────────────────────────────────
-:root {
-  // Base
-  --bg-base:        #0d0f14;
-  --bg-surface:     #13161e;
-  --bg-elevated:    #1a1e2a;
-  --bg-hover:       #1f2436;
-
-  // Borders
-  --border:         rgba(255,255,255,0.07);
-  --border-focus:   rgba(255,255,255,0.18);
-
-  // Text
-  --text-primary:   #f0f2f8;
-  --text-secondary: #8890a8;
-  --text-muted:     #4e5672;
-
-  // Accents
-  --blue:           #4f9cf9;
-  --blue-glow:      rgba(79,156,249,0.25);
-  --blue-dark:      #1a3a6e;
-
-  --teal:           #2dd4bf;
-  --teal-glow:      rgba(45,212,191,0.25);
-  --teal-dark:      #0f3d37;
-
-  --violet:         #a78bfa;
-  --violet-glow:    rgba(167,139,250,0.25);
-  --violet-dark:    #2e2060;
-
-  --amber:          #fbbf24;
-  --amber-glow:     rgba(251,191,36,0.25);
-  --amber-dark:     #3d2e0a;
-
-  --danger:         #d51818;
-  --danger-glow:    rgba(248,113,113,0.2);
-
-  --success:        #34d399;
-  --warning:        #fbbf24;
-
-  // Spacing
-  --radius-sm:      6px;
-  --radius-md:      12px;
-  --radius-lg:      16px;
-  --radius-xl:      24px;
-
-  // Shadows
-  --shadow-sm:      0 2px 8px rgba(0,0,0,0.4);
-  --shadow-md:      0 4px 20px rgba(0,0,0,0.5);
-  --shadow-lg:      0 8px 40px rgba(0,0,0,0.6);
-}
+// A paleta vem dos tokens globais (src/styles.css), que já alternam entre tema escuro e claro.
+// Antes, um bloco :root aqui redefinia TODAS as cores com valores escuros para o app inteiro
+// (texto "muted" a ~2:1 de contraste e botões ilegíveis no tema claro).
 
 // ── RESET & BASE ────────────────────────────────────────────────
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -385,7 +338,7 @@ body {
   gap: 8px;
   padding: 9px 18px;
   background: var(--blue);
-  color: #fff;
+  color: var(--on-accent);
   border: none;
   border-radius: var(--radius-md);
   font-family: 'DM Sans', sans-serif;
@@ -407,14 +360,14 @@ body {
 
   &--teal {
     background: var(--teal);
-    color: #0a1a18;
+    color: var(--on-accent);
     box-shadow: 0 0 20px var(--teal-glow);
     &:hover { box-shadow: 0 4px 24px var(--teal-glow); }
   }
 
   &--violet {
     background: var(--violet);
-    color: #1a1040;
+    color: var(--on-accent);
     box-shadow: 0 0 20px var(--violet-glow);
     &:hover { box-shadow: 0 4px 24px var(--violet-glow); }
   }
@@ -909,7 +862,7 @@ body {
   text-align: center;
   font-size: 12px;
   color: var(--text-muted);
-  background: rgba(13,15,20,0.5);
+  background: var(--bg-surface);
 }
 
 // ── ANGULAR MATERIAL GLOBAL DARK OVERRIDES ───────────────────────
@@ -1295,7 +1248,7 @@ body {
   border: 1px solid rgba(248,113,113,0.28);
   border-radius: 50%;
   background: rgba(239,68,68,0.12);
-  color: #fca5a5;
+  color: var(--danger);
   cursor: pointer;
   line-height: 1;
   box-shadow: none;
@@ -1390,7 +1343,7 @@ body {
 
   .topbar__nav-item {
     color: var(--text-secondary) !important;
-    &:hover, &--active { color: var(--amber) !important; background: var(--amber-glow) !important; }
+    &:hover, &--active { color: #92400e !important; background: var(--amber-glow) !important; }
   }
 
   .btn-icon {
@@ -1465,7 +1418,7 @@ body {
     }
 
     .stat-card__label {
-      color: #fca5a5 !important;
+      color: var(--danger) !important;
       font-weight: 700;
     }
 
@@ -1483,7 +1436,7 @@ body {
   /* ── Status badge "Pendente/Vencida" (Feature 5) ──────────── */
   .status-badge--vencida {
     background: rgba(239,68,68,0.15) !important;
-    color: #fca5a5 !important;
+    color: var(--danger) !important;
     border: 1px solid rgba(239,68,68,0.4);
     animation: blink-badge 1.4s ease-in-out infinite;
     font-weight: 700;
@@ -1499,7 +1452,7 @@ body {
     font-size: 0.78rem;
     font-weight: 600;
     background: rgba(239,68,68,0.18);
-    color: #fca5a5;
+    color: var(--danger);
     border: 1px solid rgba(239,68,68,0.35);
   }
 
@@ -1510,7 +1463,7 @@ body {
   /* ── Date chip vencida ───────────────────────────────────── */
   .date-chip--vencida {
     background: rgba(239,68,68,0.15) !important;
-    color: #fca5a5 !important;
+    color: var(--danger) !important;
     border: 1px solid rgba(239,68,68,0.3);
   }
 

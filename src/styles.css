@@ -46,6 +46,15 @@
   --success:        #34d399;
   --info:           #38bdf8;
 
+  /* Texto sobre botões preenchidos com cor de destaque (azul/teal/violeta/âmbar) */
+  --on-accent:     #0b0e14;
+
+  /* Botão "Sign in with Google" (segue as diretrizes de marca do Google) */
+  --google-bg:     #131314;
+  --google-fg:     #e3e3e3;
+  --google-border: #8e918f;
+  --google-hover:  #1f2023;
+
   /* Forma e profundidade */
   --radius-sm:  8px;
   --radius-md:  12px;
@@ -305,6 +314,13 @@ img, svg { max-width: 100%; }
   --success:        #047857;
   --info:           #0369a1;
 
+  --on-accent:     #ffffff;
+
+  --google-bg:     #ffffff;
+  --google-fg:     #1f1f1f;
+  --google-border: #747775;
+  --google-hover:  #f2f2f2;
+
   --shadow-sm:  0 1px 2px rgba(15,23,42,0.06), 0 2px 8px rgba(15,23,42,0.06);
   --shadow-md:  0 4px 20px rgba(15,23,42,0.10);
   --shadow-lg:  0 12px 40px rgba(15,23,42,0.14);
@@ -333,15 +349,14 @@ html[data-theme="light"] h4,
 html[data-theme="light"] h5,
 html[data-theme="light"] h6,
 html[data-theme="light"] p,
-html[data-theme="light"] span:not(.badge-dot):not(.star):not(.theme-toggle__label),
 html[data-theme="light"] label,
 html[data-theme="light"] td,
 html[data-theme="light"] th,
-html[data-theme="light"] li,
-html[data-theme="light"] a:not(.btn),
-html[data-theme="light"] button:not(.theme-toggle) {
+html[data-theme="light"] li {
   color: var(--text-primary) !important;
 }
+/* spans, links e botões NÃO são mais forçados para texto escuro: eles herdam/usam seus próprios
+   tokens (antes esta regra apagava selos coloridos, botões preenchidos e o botão do Google). */
 
 /* Containers e cards */
 html[data-theme="light"] .app-shell,
@@ -653,4 +668,38 @@ html[data-theme="light"] .dl-date.late { color: var(--danger) !important; }
   .table-stack td[data-label="Título / Descrição"] { padding-top: 0 !important; }
 
   .data-table-wrapper { padding: 0 12px 12px !important; }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   TEMA CLARO — textos de status/destaque
+   Os componentes definem tons pastel pensados para fundo escuro. No tema claro eles usam
+   os tokens semânticos (já escurecidos para AA) em vez de uma regra que forçava tudo para preto.
+══════════════════════════════════════════════════════════════ */
+/* em andamento / informativo */
+html[data-theme="light"][data-theme][data-theme] :is(.status-badge--pending, .status-andamento, .andamento-pill, .task-dept,
+  .stat-card--blue .stat-card__label) { color: var(--primary-text) !important; }
+/* vencido / erro */
+html[data-theme="light"][data-theme][data-theme] :is(.status-badge--vencida, .badge-vencida, .date-chip--vencida, .status-vencida,
+  .vencida-pill, .btn-remove-pessoa) { color: var(--danger) !important; }
+/* concluído / sucesso */
+html[data-theme="light"][data-theme][data-theme] :is(.status-badge--done, .badge-completed, .status-concluida, .concluida-pill) {
+  color: var(--success) !important; }
+/* pendente / atenção */
+html[data-theme="light"][data-theme][data-theme] :is(.status-pendente, .urgente-tag, .prazo-urgente, .push-hint--warn) {
+  color: var(--amber) !important; }
+/* textos de apoio */
+html[data-theme="light"][data-theme][data-theme] :is(.meta-item, .btn-msg-toggle, .stat-card__label, app-footer span, footer span) {
+  color: var(--text-secondary) !important; }
+html[data-theme="light"][data-theme][data-theme] .topbar strong,
+html[data-theme="light"][data-theme][data-theme] .topbar span strong,
+html[data-theme="light"][data-theme][data-theme] .user-main h1 span,
+html[data-theme="light"][data-theme][data-theme] .user-layout h1 span { color: var(--primary-text) !important; }
+html[data-theme="light"][data-theme][data-theme] .meta-item.prazo-urgente { color: var(--amber) !important; }
+
+
+/* Botão de tema compacto em barras superiores no celular (sem o texto "Dark/Light") */
+@media (max-width: 640px) {
+  .topbar .theme-toggle__label { display: none !important; }
+  .topbar .theme-toggle { flex-shrink: 0; min-width: 0; }
 }

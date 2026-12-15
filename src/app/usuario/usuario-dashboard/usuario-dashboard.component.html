@@ -13,25 +13,25 @@
 
     <div class="topbar-right">
       <!-- PWA: instalar app e ativar alertas no celular -->
-      <button *ngIf="pwa.podeInstalar$ | async" type="button" class="btn-pwa" (click)="pwa.instalar()">
-        <i class="fas fa-download" aria-hidden="true"></i> Instalar app
+      <button *ngIf="pwa.podeInstalar$ | async" type="button" class="btn-pwa" aria-label="Instalar app" (click)="pwa.instalar()">
+        <i class="fas fa-download" aria-hidden="true"></i><span class="btn-label"> Instalar app</span>
       </button>
-      <button *ngIf="(pwa.estadoPush$ | async) === 'inativo'" type="button" class="btn-pwa"
+      <button *ngIf="(pwa.estadoPush$ | async) === 'inativo'" type="button" class="btn-pwa" aria-label="Ativar alertas"
               (click)="ativarAlertas()" title="Receba um aviso quando faltar 1 dia para uma tarefa vencer">
-        <i class="fas fa-bell" aria-hidden="true"></i> Ativar alertas
+        <i class="fas fa-bell" aria-hidden="true"></i><span class="btn-label"> Ativar alertas</span>
       </button>
-      <button *ngIf="(pwa.estadoPush$ | async) === 'ativo'" type="button" class="btn-pwa"
+      <button *ngIf="(pwa.estadoPush$ | async) === 'ativo'" type="button" class="btn-pwa" aria-label="Testar alerta"
               (click)="testarAlerta()" [disabled]="testandoPush"
               title="Envia uma notificação de teste para este aparelho">
-        <i class="fas fa-bell" aria-hidden="true"></i> {{ testandoPush ? 'Enviando...' : 'Testar alerta' }}
+        <i class="fas fa-bell" aria-hidden="true"></i><span class="btn-label"> {{ testandoPush ? 'Enviando...' : 'Testar alerta' }}</span>
       </button>
       <span *ngIf="(pwa.estadoPush$ | async) === 'bloqueado'" class="push-hint push-hint--warn"
             title="Libere as notificações deste site nas configurações do navegador">
-        <i class="fas fa-bell-slash" aria-hidden="true"></i> Alertas bloqueados
+        <i class="fas fa-bell-slash" aria-hidden="true"></i><span class="btn-label"> Alertas bloqueados</span>
       </span>
       <span *ngIf="(pwa.estadoPush$ | async) === 'indisponivel'" class="push-hint"
             title="O servidor ainda não tem as chaves de Web Push configuradas">
-        <i class="fas fa-bell-slash" aria-hidden="true"></i> Alertas indisponíveis
+        <i class="fas fa-bell-slash" aria-hidden="true"></i><span class="btn-label"> Alertas indisponíveis</span>
       </span>
       <!-- Notificações -->
       <div class="notif-bell" *ngIf="notificacoes.length > 0" aria-label="Notificações pendentes" aria-live="polite">
@@ -42,7 +42,9 @@
         <span class="user-avatar">{{ userEmail[0]?.toUpperCase() }}</span>
         <span class="user-email-short">{{ userEmail }}</span>
       </div>
-      <button class="btn-logout" (click)="logout()">Sair</button>
+      <button class="btn-logout" (click)="logout()" aria-label="Sair" title="Sair">
+        <i class="fas fa-sign-out-alt" aria-hidden="true"></i><span class="btn-label"> Sair</span>
+      </button>
       <app-theme-toggle></app-theme-toggle>
     </div>
   </header>
