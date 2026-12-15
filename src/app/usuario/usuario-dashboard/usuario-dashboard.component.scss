@@ -541,7 +541,7 @@ $red: #ef4444;
 
 @media (max-width: 400px) {
 
-  .topbar .topbar-right .user-chip { display: none; }
+  /* avatar permanece visível (ver bloco TOPBAR MOBILE) */
 
   .mini-stats { grid-template-columns: repeat(2, 1fr); }
 
@@ -903,4 +903,56 @@ $ia-glow:       rgba(124, 58, 237, 0.18);
     background: none; border: 0; color: var(--text-muted); cursor: pointer; padding: 2px 6px;
     &:hover { color: var(--text-primary); }
   }
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   TOPBAR MOBILE — tudo cabe em uma linha; ações viram ícones
+   (o botão de tema nunca sai da tela)
+══════════════════════════════════════════════════════════ */
+.topbar {
+  gap: 0.75rem;
+  .topbar-brand { min-width: 0; flex: 1 1 auto;
+    span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+  .topbar-right { flex: 0 0 auto; }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    padding: 0.6rem 0.75rem;
+    gap: 0.5rem;
+
+    .topbar-brand {
+      gap: 0.5rem;
+      svg { width: 28px; height: 28px; flex-shrink: 0; }
+      span { font-size: 0.88rem; }
+    }
+
+    .topbar-right {
+      gap: 0.4rem;
+
+      // Rótulos somem; ficam só os ícones (aria-label/title mantêm a acessibilidade)
+      .btn-label { display: none; }
+
+      .btn-pwa, .btn-logout, .push-hint {
+        width: 38px; height: 38px; min-width: 38px; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 50%;
+        font-size: 0.95rem;
+      }
+      .push-hint { border: 1px solid var(--border); }
+
+      // e-mail oculto: sobra o avatar
+      .user-chip {
+        padding: 0; border: 0; background: transparent;
+        .user-email-short { display: none; }
+        .user-avatar { width: 32px; height: 32px; }
+      }
+    }
+  }
+}
+
+@media (max-width: 400px) {
+  // telas muito estreitas: o nome do portal vira só "TaskFlow"
+  .topbar .topbar-brand span strong { display: none; }
 }
